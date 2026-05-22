@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-56 — Flujo "Yes" con número Labcorp</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .obs  { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  pre { background: #f4f5f7; padding: 10px; border-radius: 4px; font-size: 13px; border-left: 3px solid #0052CC; font-family: monospace; }
+  .tabla-tc { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-tc th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-tc td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .tabla-tc tr:nth-child(even) { background: #f9f9f9; }
+  .datos-box { background: #E6F0FF; border-left: 4px solid #0052CC; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 8px 0; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-56 — Flujo "Yes" con número Labcorp (ejecución detallada)</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-55 — F-011: Actualización Copy UX Labcorp Account Number</td></tr>
+    <tr><td>Título</td><td>Enrollment_LabcorpAcct_YesCopy — Registro completo vía opción "Yes" con número Labcorp 51161515</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Cuenta de prueba</td><td>testprd56yes@yopmail.com</td></tr>
+    <tr><td>País</td><td>France (no-RC) — flujo de 3 opciones en Step 2/2</td></tr>
+    <tr><td>Número Labcorp usado</td><td>51161515 (número de prueba QA)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-21</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Objetivo</h2>
+<p>
+  Verificar que el flujo de registro HCP con la opción <strong>"Yes, I already have a Labcorp Account Number for RDSTP"</strong>
+  funciona de extremo a extremo: el copy del AC es correcto, el input de 8 dígitos aparece al seleccionar "Yes",
+  se puede ingresar el número y el registro se completa exitosamente.
+</p>
+
+<h2>Escenario</h2>
+<div class="gherkin">
+  DADO que un HCP selecciona "Yes, I already have a Labcorp Account Number for RDSTP"<br>
+  CUANDO introduce su número en el panel de 8 dígitos y acepta T&amp;C y Privacy,<br>
+  ENTONCES el sistema completa el registro y muestra la pantalla de éxito.<br>
+  <br>
+  <em>País de prueba: France (no-RC) — muestra las 3 opciones del Step 2/2.</em>
+</div>
+
+<h2>Datos del registro</h2>
+<div class="datos-box">
+  <strong>Name:</strong> QA &nbsp;|&nbsp;
+  <strong>Last name:</strong> TestYesLabcorp &nbsp;|&nbsp;
+  <strong>Email:</strong> testprd56yes@yopmail.com<br>
+  <strong>Password:</strong> Test@1234 &nbsp;|&nbsp;
+  <strong>Phone:</strong> 5551234567 &nbsp;|&nbsp;
+  <strong>Specialty:</strong> Cardiology<br>
+  <strong>Country:</strong> France &nbsp;|&nbsp;
+  <strong>State:</strong> Paris &nbsp;|&nbsp;
+  <strong>City:</strong> Other<br>
+  <strong>Opción Step 2/2:</strong> Yes, I already have a Labcorp Account Number for RDSTP<br>
+  <strong>Número Labcorp:</strong> <code>51161515</code> (8 dígitos)
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<!-- PASO 1 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Selección de tipo de registro — Single User (or HCP) Registration</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/create-account</code> → seleccionar <strong>"Single User (or HCP) Registration"</strong> → clic "Start registration".</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Labels F-010 presentes: "Single User (or HCP) Registration" y "Multiple User (or HCP) Registration"</p>
+    <p class="ok">✅ Botón "Start registration" se habilitó al seleccionar la opción</p>
+    <p class="ok">✅ Al hacer clic, abrió el flujo "Health Care Provider account" — Step 1/2</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-50_type_selection.png" alt="Paso 1 — Pantalla de selección de tipo de registro con labels F-010 actualizados">
+  </div>
+</div>
+
+<!-- PASO 2 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Completar Step 1/2 — Account details (France)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Llenar todos los campos requeridos del formulario HCP con datos de prueba. País seleccionado: <strong>France</strong> (no-RC) para activar el flujo de 3 opciones en Step 2/2.</p>
+    <div class="label">Campos completados (DOM verificado)</div>
+    <pre>Name:      QA
+Last name: TestYesLabcorp
+Email:     testprd56yes@yopmail.com
+Password:  Test@1234
+Phone:     5551234567
+Specialty: Cardiology
+Country:   France
+State:     Paris
+City:      Other</pre>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Todos los campos completados — Angular form reconoció los valores</p>
+    <p class="ok">✅ Botón "Next" habilitado — flujo avanzó a Step 2/2</p>
+  </div>
+</div>
+
+<!-- PASO 3 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Step 2/2 — Verificar las 3 opciones de France y seleccionar "Yes"</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Verificar que France (no-RC) muestra las 3 opciones del AC de F-011, luego seleccionar <strong>"Yes, I already have a Labcorp Account Number for RDSTP"</strong>.</p>
+    <div class="label">Opciones visibles en pantalla</div>
+    <pre>Opción 1 — "Yes, I already have a Labcorp Account Number for RDSTP"
+  Copy: "Please enter your Labcorp Account Number assigned specifically for the
+  Rare Disease Specialty Testing Program (RDSTP). This number is used to link
+  your access to your existing lab profile and should have been provided by
+  Labcorp or your country's Reference Center. Make sure to have this number
+  at hand before proceeding."
+
+Opción 2 — "No, I do not have a Labcorp Account Number"
+  Copy: "If you haven't received an account number for RDSTP before, we'll assign
+  one to you during the enrollment process. Once your application is reviewed
+  and approved by Labcorp, your Labcorp Account Number will be created and made
+  available in your profile. This process may take a few business days to complete."
+
+Opción 3 — "I might have forgotten my Labcorp Account Number"
+  Copy: "Select this option if you previously participated in the RDSTP program but
+  do not remember your Labcorp Account Number. Your registration will be reviewed
+  manually by our team."</pre>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Las 3 opciones de F-011 visibles correctamente para France (no-RC)</p>
+    <p class="ok">✅ Copy de la opción "Yes" correcto según AC de PRDTEST-56</p>
+    <p class="ok">✅ Al hacer clic en "Yes" + "Next" → aparece el panel de ingreso del número Labcorp</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-57_step2_france_standard.png" alt="Paso 3 — Step 2/2 France: 3 opciones visibles con copy F-011 correcto">
+  </div>
+</div>
+
+<!-- PASO 4 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Ingresar número Labcorp 51161515 en panel de 8 dígitos</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>En el panel "Introduce your laboratory account number", ingresar el número <strong>51161515</strong> en los 8 campos individuales. Marcar ambos checkboxes: <strong>Terms and conditions</strong> y <strong>Privacy policy</strong>.</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Panel de 8 dígitos visible tras seleccionar "Yes" y hacer clic en "Next"</p>
+    <p class="ok">✅ Número <strong>51161515</strong> ingresado correctamente — un dígito por caja: 5 | 1 | 1 | 6 | 1 | 5 | 1 | 5</p>
+    <p class="ok">✅ Checkbox "Terms and conditions" marcado</p>
+    <p class="ok">✅ Checkbox "Privacy policy" marcado</p>
+    <p class="ok">✅ Botón "Complete registration" se habilitó al completar número + checkboxes</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-56_yes_51161515_ready.png" alt="Paso 4 — Step 2/2: número 51161515 ingresado en 8 cajas, checkboxes marcados, botón activo">
+  </div>
+</div>
+
+<!-- PASO 5 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">5</div> Clic "Complete registration" — verificar pantalla de éxito</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Hacer clic en <strong>"Complete registration"</strong> y verificar la respuesta del sistema.</p>
+    <div class="label">Resultado esperado</div>
+    <p>Modal de confirmación de registro exitoso. Para France (no-RC), el plazo mostrado debe ser <strong>"10 to 15 business days"</strong> (según BR-009).</p>
+    <div class="label">Texto exacto del modal (DOM)</div>
+    <pre>Título:  "Successful registration on RDSTP"
+Cuerpo:  "Congratulations! You've successfully registered on the RDSTP.
+          Our team will review your information to grant you access to
+          the app within the next 10 to 15 business days."
+Nota:    "*Expedite requests will be contacted shortly."
+Botones: "Close" | "View Account Setup PDF"</pre>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Modal de éxito mostrado — registro procesado correctamente por la API</p>
+    <p class="ok">✅ Plazo "10 to 15 business days" correcto para France (no-RC)</p>
+    <p class="ok">✅ Número Labcorp <strong>51161515</strong> aceptado sin error de validación</p>
+    <p class="ok">✅ Opción "View Account Setup PDF" disponible</p>
+    <div class="label">Nota adicional</div>
+    <p class="obs">⚠️ Este resultado confirma también el criterio de PRDTEST-42 que quedó marcado como N/A (variante "10 to 15 business days" para países no-RC): ahora queda verificado visualmente con France como país de prueba.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-56_yes_registro_exitoso.png" alt="Paso 5 — Modal de éxito: 'Successful registration on RDSTP' con plazo 10 to 15 business days">
+  </div>
+</div>
+
+<h2>Resumen de criterios evaluados</h2>
+
+<table class="tabla-tc">
+  <thead>
+    <tr>
+      <th>Criterio</th>
+      <th>Descripción</th>
+      <th>Resultado</th>
+      <th>Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Copy opción "Yes" correcto</td>
+      <td>Texto de la tarjeta "Yes" según AC de F-011</td>
+      <td class="ok">✅ PASS</td>
+      <td>Copy exacto verificado en DOM</td>
+    </tr>
+    <tr>
+      <td>Panel de 8 dígitos aparece</td>
+      <td>Al seleccionar "Yes" + Next → se despliega el input segmentado</td>
+      <td class="ok">✅ PASS</td>
+      <td>8 cajas individuales, una por dígito</td>
+    </tr>
+    <tr>
+      <td>Número Labcorp aceptado</td>
+      <td>El sistema acepta el número 51161515 sin error de validación</td>
+      <td class="ok">✅ PASS</td>
+      <td>Número de prueba QA — no requiere número real en QA</td>
+    </tr>
+    <tr>
+      <td>Checkboxes T&amp;C y Privacy</td>
+      <td>Ambos checkboxes disponibles y funcionales</td>
+      <td class="ok">✅ PASS</td>
+      <td>Habilitan el botón "Complete registration"</td>
+    </tr>
+    <tr>
+      <td>Registro completo exitoso</td>
+      <td>API acepta el registro y muestra modal de éxito</td>
+      <td class="ok">✅ PASS</td>
+      <td>HTTP 200 — cuenta creada en el sistema</td>
+    </tr>
+    <tr>
+      <td>Plazo "10 to 15 business days"</td>
+      <td>Mensaje de plazo correcto para país no-RC (France)</td>
+      <td class="ok">✅ PASS</td>
+      <td>Confirma también criterio pendiente de PRDTEST-42</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="resultado pass">
+  ✅ PRDTEST-56 (Yes flow) — PASS | Copy correcto ✓ | Input 8 dígitos funcional ✓ | Registro exitoso ✓ | Plazo 10-15 días France ✓
+</div>
+
+</body>
+</html>

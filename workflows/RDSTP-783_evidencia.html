@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evidencia — RDSTP-783</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #222; }
+  h1 { font-size: 20px; border-bottom: 2px solid #0052CC; padding-bottom: 8px; color: #0052CC; }
+  .info { font-size: 13px; color: #666; margin-bottom: 30px; }
+  .paso { margin-bottom: 40px; }
+  .paso h2 { font-size: 15px; margin-bottom: 6px; }
+  .paso p { font-size: 13px; color: #444; margin: 2px 0 10px 0; }
+  .paso img { width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+  .sin-imagen { background: #f5f5f5; border: 1px dashed #ccc; padding: 20px; text-align: center; color: #999; font-size: 13px; border-radius: 4px; }
+  .resultado { text-align: center; font-size: 18px; font-weight: bold; padding: 12px; border-radius: 6px; background: #E3FCEF; color: #006644; border: 2px solid #00875A; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>RDSTP-783 — Facility Information en TRF PDF</h1>
+<div class="info">Fecha: 2026-05-15 &nbsp;|&nbsp; Cuenta: diego.rodriguez@tbtbglobal.com (HCP) &nbsp;|&nbsp; Ambiente: App RDSTP QA</div>
+
+<div class="paso">
+  <h2>1. Login como HCP</h2>
+  <p>Ingresar con diego.rodriguez@tbtbglobal.com → redirección exitosa a #/home</p>
+  <div class="sin-imagen">Sin screenshot — login estándar</div>
+</div>
+
+<div class="paso">
+  <h2>2. Llenar TRF con Facility seleccionado</h2>
+  <p>Samples → New Test Requisition Form → paciente "aaaaaa" → fecha 05/15/2026 → IgG Antibody → Facility: Private practice "ajhhj"</p>
+  <img src="file:///c:/qa/joaldz/apps/rdstp-manual/screenshots/RDSTP-783_trf_form_completo.png" alt="Formulario TRF completo">
+</div>
+
+<div class="paso">
+  <h2>3. Summary Review — Facility aparece en resumen</h2>
+  <p>Click Continue → el resumen muestra "Facility: ajhhj" junto a los demás datos del TRF</p>
+  <img src="file:///c:/qa/joaldz/apps/rdstp-manual/screenshots/RDSTP-783_summary_review.png" alt="Summary Review">
+</div>
+
+<div class="paso">
+  <h2>4. PDF generado — Sección Facility superior izquierda</h2>
+  <p>Click Save → click en ícono de preview → PDF abierto. Campos verificados: Facility name, Address, City/State/ZIP, Phone</p>
+  <img src="file:///c:/qa/joaldz/apps/rdstp-manual/screenshots/RDSTP-783_pdf_facility_section.png" alt="Sección Facility en PDF">
+</div>
+
+<div class="paso">
+  <h2>5. Verificación de campos</h2>
+  <p>✅ Facility name: ajhhj &nbsp;|&nbsp; ✅ Address: 87654 &nbsp;|&nbsp; ✅ City, State ZIP: Maroa, Amazonas 456 &nbsp;|&nbsp; ✅ Phone: +58 11114711</p>
+  <img src="file:///c:/qa/joaldz/apps/rdstp-manual/screenshots/RDSTP-783_pdf_wide.png" alt="PDF completo">
+</div>
+
+<div class="paso">
+  <h2>6. Verificación desde Connect RDSTP</h2>
+  <p>Login como anderson.garcia@tbtbglobal.com (Control Tower) → Samples → Sample 5626 → View TRF → PDF abierto</p>
+  <img src="file:///c:/qa/joaldz/apps/rdstp-manual/screenshots/RDSTP-783_connect_facility_section.png" alt="Facility en PDF desde Connect">
+</div>
+
+<div class="resultado">✅ APROBADO — Todos los campos del Facility aparecen correctamente en el TRF PDF (App + Connect)</div>
+
+</body>
+</html>

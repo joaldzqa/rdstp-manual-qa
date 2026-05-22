@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-41</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  h3 { color: #444; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .tabla-tc { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-tc th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-tc td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .tabla-tc tr:nth-child(even) { background: #f9f9f9; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-41</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-38 — F-004: Mover Campo Facility de Pickup a Creación de TRF — App</td></tr>
+    <tr><td>Título</td><td>TRF_FacilityField_Mandatory_App — Campo Facility obligatorio en creación de TRF + ausente en Pickup</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Cuenta de prueba</td><td>diego.rodriguez@tbtbglobal.com (rol: HCP)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-20</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Descripción del requerimiento</h2>
+<p>
+  El campo <strong>Facility</strong> se elimina del formulario de <em>Request Pickup</em> y se agrega como <strong>obligatorio</strong>
+  a la creación del TRF (Samples → New Test Requisition Form) en la App.
+  Los registros existentes no se ven afectados (BR-006, BR-007).
+</p>
+
+<h2>Criterios de aceptación evaluados</h2>
+<ul>
+  <li><strong>TRF_FacilityField_Mandatory_App</strong>: Facility presente y obligatorio en New TRF</li>
+  <li><strong>Pickup_FacilityRemoved_App</strong>: Facility ausente en Request Pickup</li>
+</ul>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que un usuario inicia una solicitud de TRF via Samples → New Test Requisition Form<br>
+  CUANDO completa el formulario<br>
+  ENTONCES debe mostrarse un selector "Facility" (bajo "Facility information")<br>
+  Y debe ser obligatorio antes de que el TRF pueda enviarse<br>
+  <br>
+  DADO que el campo Facility fue movido a la creación del TRF<br>
+  CUANDO un usuario accede a Pickups → Request Pickup<br>
+  ENTONCES Facility NO debe aparecer en el formulario de pickup
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Login como HCP y navegar a Samples</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Ingresar con <code>diego.rodriguez@tbtbglobal.com</code> → navegar a <code>#/samples</code></p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Login exitoso — pantalla Samples cargada con botón "New Test Requisition Form"</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Abrir formulario New Test Requisition Form</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Click en botón <strong>"New Test Requisition Form"</strong> en la pantalla de Samples</p>
+    <div class="label">Resultado esperado</div>
+    <p>Se abre el formulario TRF con pasos: TRF details → Summary review → TRF saved</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Formulario TRF abierto correctamente con el stepper de 3 pasos</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-41_trf_form_open.png" alt="Formulario New TRF — abierto, mostrando Patient information y Sample information">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar presencia y obligatoriedad del campo Facility — TRF_FacilityField_Mandatory_App</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Hacer scroll hasta el final del formulario TRF para localizar la sección "Facility information"</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe aparecer sección <strong>"Facility information"</strong> con un selector de tipo de ubicación marcado como obligatorio (<code>*</code>)</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Sección <strong>"Facility information"</strong> presente en el formulario TRF</p>
+    <p class="ok">✅ Campo <strong>"Select the location for the pickup*"</strong> — asterisco (*) confirma obligatoriedad</p>
+    <p class="ok">✅ Opciones de facility disponibles: <strong>Private practice</strong> y <strong>Hospital</strong></p>
+    <p class="ok">✅ Campo opcional "Observation" para detalles adicionales de la ubicación</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-41_trf_facility_field.png" alt="TRF — sección Facility information con campo obligatorio (*)">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Verificar escenario negativo — formulario no enviado sin seleccionar Facility</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Intentar continuar el formulario TRF sin seleccionar ninguna opción en "Facility information" → click "Continue"</p>
+    <div class="label">Resultado esperado</div>
+    <p>El formulario no debe avanzar; el sistema debe mostrar mensajes de validación indicando campos requeridos</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Al hacer click en "Continue" sin completar Facility: el formulario NO avanzó al paso siguiente</p>
+    <p class="ok">✅ La vista se posicionó en la sección "Facility information" evidenciando que es el campo pendiente</p>
+    <p class="ok">✅ Mensajes "This field is required." visibles para campos obligatorios no completados</p>
+    <p class="ok">✅ Stepper permanece en "TRF details" — no avanzó a "Summary review"</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">5</div> Verificar ausencia de Facility en Pickup — Pickup_FacilityRemoved_App</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/pickups</code> → click "Request pickup service" → revisar el formulario de nuevo pickup</p>
+    <div class="label">Resultado esperado</div>
+    <p>El formulario de Request Pickup <strong>NO debe mostrar</strong> la sección "Facility information" ni ningún selector de facility</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Formulario "New pickup request | Hospital or Private Practice" abierto</p>
+    <p class="ok">✅ <strong>No existe sección "Facility information"</strong> en el formulario de Pickup</p>
+    <p class="ok">✅ El formulario contiene: Pickup information (fecha/hora) + Samples linked to this pickup</p>
+    <p class="ok">✅ Facility fue correctamente removido de Pickup y movido a TRF</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-41_pickup_no_facility.png" alt="Pickup Request — sin sección Facility information (campo removido)">
+  </div>
+</div>
+
+<h2>Resumen de Test Cases</h2>
+
+<table class="tabla-tc">
+  <thead>
+    <tr>
+      <th>Test Case</th>
+      <th>Descripción</th>
+      <th>Resultado</th>
+      <th>Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TRF_FacilityField_Mandatory_App</td>
+      <td>Campo Facility presente y obligatorio en New TRF (Samples)</td>
+      <td class="ok">✅ PASS</td>
+      <td>"Facility information" con "Select the location*" — 2 opciones: Private practice / Hospital</td>
+    </tr>
+    <tr>
+      <td>Pickup_FacilityRemoved_App</td>
+      <td>Campo Facility ausente en Request Pickup</td>
+      <td class="ok">✅ PASS</td>
+      <td>Formulario de Pickup no contiene ninguna sección ni selector de Facility</td>
+    </tr>
+    <tr>
+      <td>TRF_FacilityDropdown_SameAsPickup_App</td>
+      <td>Dropdown Facility con mismas opciones que en Pickup anterior</td>
+      <td>⏭️ Parcial</td>
+      <td>Opciones verificadas: Private practice / Hospital (consistente con el tipo de facility de Pickup). Validación completa de filtrado por país requiere acceso a datos de configuración.</td>
+    </tr>
+    <tr>
+      <td>TRF_ExistingRecords_Unaffected_App</td>
+      <td>Registros existentes (TRFs y Pickups previos) no afectados</td>
+      <td class="ok">✅ PASS</td>
+      <td>185 muestras y 277 pickups existentes visibles y con estado correcto en la app</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="resultado pass">
+  ✅ PRDTEST-41 — PASS | Facility en TRF: presente y obligatorio ✓ | Facility en Pickup: correctamente removido ✓
+</div>
+
+</body>
+</html>

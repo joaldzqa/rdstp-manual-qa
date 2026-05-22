@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bugs — Exploración RDSTP PRD QA — 2026-05-21</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 980px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #DE350B; border-bottom: 3px solid #DE350B; padding-bottom: 10px; }
+  h2 { color: #DE350B; margin-top: 40px; }
+  .meta-global { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 30px; }
+  .meta-global table { width: 100%; border-collapse: collapse; }
+  .meta-global td { padding: 5px 10px; }
+  .meta-global td:first-child { font-weight: bold; width: 160px; color: #555; }
+  .bug { border: 2px solid #DE350B; border-radius: 8px; margin-bottom: 40px; overflow: hidden; }
+  .bug-header { background: #DE350B; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .bug-id { background: white; color: #DE350B; border-radius: 6px; padding: 4px 12px; font-weight: bold; font-size: 15px; flex-shrink: 0; }
+  .bug-title { font-size: 16px; font-weight: bold; }
+  .bug-body { padding: 20px; }
+  .section { margin-bottom: 16px; }
+  .label { color: #666; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .value { font-size: 14px; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .ok { color: #00875A; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 8px; }
+  .img-note { font-size: 12px; color: #666; font-style: italic; margin-top: 4px; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: monospace; }
+  pre { background: #f4f5f7; padding: 12px; border-radius: 4px; font-size: 12px; overflow-x: auto; border-left: 4px solid #DE350B; font-family: monospace; }
+  .highlight { background: #FFEBE6; padding: 2px 4px; border-radius: 3px; font-weight: bold; color: #DE350B; }
+  .severidad { display: inline-block; border-radius: 4px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
+  .sev-alta { background: #FFEBE6; color: #BF2600; }
+  .sev-media { background: #FFFAE6; color: #7A4F01; }
+  .sev-baja { background: #EAE6FF; color: #403294; }
+  .field-row { display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 16px; }
+  .field-row > div { flex: 1; min-width: 160px; }
+  .app-badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: bold; }
+  .badge-app { background: #E3FCEF; color: #006644; border: 1px solid #00875A; }
+  .badge-connect { background: #E6F0FF; color: #0052CC; border: 1px solid #0052CC; }
+  .resumen { background: #FFF4F4; border: 1px solid #FF8F73; border-radius: 6px; padding: 16px 20px; margin-top: 40px; }
+  .resumen table { width: 100%; border-collapse: collapse; }
+  .resumen th { background: #DE350B; color: white; padding: 8px 12px; text-align: left; }
+  .resumen td { padding: 8px 12px; border-bottom: 1px solid #fdd; vertical-align: top; }
+  .resumen tr:nth-child(even) { background: #fff8f8; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Bugs Encontrados — Exploración RDSTP PRD QA</h1>
+
+<div class="meta-global">
+  <table>
+    <tr><td>App explorada</td><td>App RDSTP PRD QA · Connect RDSTP PRD QA</td></tr>
+    <tr><td>Fecha</td><td>2026-05-21</td></tr>
+    <tr><td>Detectado por</td><td>Claude (asistente QA) + José Díaz — exploración libre de bugs</td></tr>
+    <tr><td>Total</td><td>3 bugs (1 Media, 2 Baja)</td></tr>
+    <tr><td>Estado</td><td>Pendiente de reporte en Jira</td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ BUG 1 -->
+<h2>Bug #1 — Contador de días de descarte muestra número negativo</h2>
+
+<div class="bug">
+  <div class="bug-header">
+    <div class="bug-id">BUG-001</div>
+    <div class="bug-title">Home — "discarded in -255 days" contradice "Last chance: 0 days to disposal"</div>
+  </div>
+  <div class="bug-body">
+
+    <div class="field-row">
+      <div>
+        <div class="label">Severidad</div>
+        <span class="severidad sev-media">MEDIA</span>
+      </div>
+      <div>
+        <div class="label">Plataforma</div>
+        <span class="app-badge badge-app">App HCP</span>
+      </div>
+      <div>
+        <div class="label">Pantalla</div>
+        <div class="value">Home → sección "Samples with missing information"</div>
+      </div>
+      <div>
+        <div class="label">Ruta</div>
+        <code>#/home</code>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Descripción</div>
+      <div class="value">
+        En el widget <strong>"Samples with missing information"</strong> del Home, la tarjeta de urgencia del paciente
+        <em>dwddw</em> muestra dos mensajes contradictorios simultáneamente:
+        el encabezado dice <strong>"Last chance: 0 days to disposal"</strong> y el cuerpo dice
+        <strong>"Your sample will be discarded in <span class="highlight">-255 days</span>"</strong>.
+        Un número negativo de días no tiene sentido para el usuario y contradice el header.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Pasos para reproducir</div>
+      <ol>
+        <li>Iniciar sesión como HCP (<code>diego.rodriguez@tbtbglobal.com</code>)</li>
+        <li>Navegar a <code>#/home</code></li>
+        <li>Observar el panel derecho <strong>"Samples with missing information"</strong></li>
+        <li>Leer la tarjeta roja de urgencia del sample <em>dwddw</em></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <div class="label">Texto exacto mostrado (DOM)</div>
+      <pre>Last chance: 0 days to disposal
+
+Urgent! Your sample will be discarded in -255 days.
+Complete all missing information immediately to prevent disposal.</pre>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado esperado</div>
+      <div class="value">Ambos mensajes deben ser coherentes. Si el plazo ya venció, debería indicar que el sample está vencido (p.ej. "This sample has exceeded its disposal date by 255 days") o usar 0 como mínimo en ambos campos.</div>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado actual</div>
+      <div class="value"><p class="fail">❌ El contador de días es negativo (-255) lo cual es matemáticamente inválido para el contexto del mensaje y contradice el header que muestra "0 days".</p></div>
+    </div>
+
+    <div class="section">
+      <div class="label">Evidencia</div>
+      <p class="img-note">Panel derecho del Home — tarjeta roja con "-255 days" visible (esquina inferior derecha):</p>
+      <img src="../screenshots/EXPLORE_home_loaded.png" alt="BUG-001 — Home: Samples with missing information — -255 days">
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ BUG 2 -->
+<h2>Bug #2 — Descripción de Pickups con copy mezclado e incoherente</h2>
+
+<div class="bug">
+  <div class="bug-header">
+    <div class="bug-id">BUG-002</div>
+    <div class="bug-title">Pickups — Subtítulo de la pantalla mezcla dos frases distintas produciendo texto roto</div>
+  </div>
+  <div class="bug-body">
+
+    <div class="field-row">
+      <div>
+        <div class="label">Severidad</div>
+        <span class="severidad sev-baja">BAJA</span>
+      </div>
+      <div>
+        <div class="label">Plataforma</div>
+        <span class="app-badge badge-app">App HCP</span>
+      </div>
+      <div>
+        <div class="label">Pantalla</div>
+        <div class="value">Pickups — subtítulo de página</div>
+      </div>
+      <div>
+        <div class="label">Ruta</div>
+        <code>#/pickups</code>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Descripción</div>
+      <div class="value">
+        El subtítulo de la pantalla de Pickups combina dos frases distintas dejando una oración
+        gramaticalmente incorrecta. El fragmento <strong>"information about the"</strong> pertenece a
+        la descripción de otra pantalla (Samples) y fue unido directamente a
+        <strong>"Check the status of all your pickup requests"</strong> sin eliminar la conjunción,
+        produciendo la frase incoherente <em>"provide information about the Check the status"</em>.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Texto actual (incorrecto)</div>
+      <pre>"Track your requests in real time, access results and provide information about the <span style="background:#FFEBE6;color:#BF2600">Check the status of all your pickup requests in this section.</span>"</pre>
+    </div>
+
+    <div class="section">
+      <div class="label">Texto esperado (ejemplo)</div>
+      <pre>"Check the status of all your pickup requests in this section."</pre>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado actual</div>
+      <div class="value"><p class="fail">❌ La frase "provide information about the Check the status" es gramaticalmente incoherente. La preposición "about the" queda suelta antes de "Check".</p></div>
+    </div>
+
+    <div class="section">
+      <div class="label">Evidencia</div>
+      <p class="img-note">Pantalla Pickups — subtítulo visible debajo del header (línea azul subrayada):</p>
+      <img src="../screenshots/EXPLORE_pickups.png" alt="BUG-002 — Pickups: subtítulo con copy mezclado">
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ BUG 3 -->
+<h2>Bug #3 — Banner "pending ticket" en singular en todos los módulos de Connect</h2>
+
+<div class="bug">
+  <div class="bug-header">
+    <div class="bug-id">BUG-003</div>
+    <div class="bug-title">Connect — "X pending ticket from this section" usa singular incorrecto en todos los módulos</div>
+  </div>
+  <div class="bug-body">
+
+    <div class="field-row">
+      <div>
+        <div class="label">Severidad</div>
+        <span class="severidad sev-baja">BAJA</span>
+      </div>
+      <div>
+        <div class="label">Plataforma</div>
+        <span class="app-badge badge-connect">Connect</span>
+      </div>
+      <div>
+        <div class="label">Módulos afectados</div>
+        <div class="value">Samples · Pickups · Collection supplies (y posiblemente todos)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Descripción</div>
+      <div class="value">
+        En cada módulo de Connect existe un banner informativo que muestra la cantidad de tickets pendientes.
+        El texto usa la forma <strong>singular "ticket"</strong> independientemente del número mostrado,
+        que siempre es mayor a 1. Debería usar el plural <strong>"tickets"</strong>.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Textos incorrectos observados</div>
+      <pre>Samples:            "You have 146 pending ticket from this section"
+Pickups:            "You have 189 pending ticket from this section"
+Collection supplies:"You have  83 pending ticket from this section"</pre>
+    </div>
+
+    <div class="section">
+      <div class="label">Texto esperado</div>
+      <pre>"You have 146 pending <strong>tickets</strong> from this section"</pre>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado actual</div>
+      <div class="value"><p class="fail">❌ "ticket" en singular para cantidades de 83, 146 y 189 — error de pluralización consistente en todo Connect.</p></div>
+    </div>
+
+    <div class="section">
+      <div class="label">Evidencia — Connect Samples (146 pending ticket):</div>
+      <img src="../screenshots/EXPLORE_connect_samples2.png" alt="BUG-003 — Connect Samples: '146 pending ticket' en singular">
+      <p class="img-note">Banner rosa con "You have 146 pending ticket from this section" — visible en la parte superior de la lista.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Evidencia — Connect Pickups (189 pending ticket):</div>
+      <img src="../screenshots/EXPLORE_connect_pickups.png" alt="BUG-003 — Connect Pickups: '189 pending ticket' en singular">
+      <p class="img-note">Banner con "You have 189 pending ticket from this section".</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ RESUMEN -->
+<div class="resumen">
+  <table>
+    <thead>
+      <tr>
+        <th>Bug</th>
+        <th>Sev.</th>
+        <th>Plataforma</th>
+        <th>Descripción corta</th>
+        <th>Pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BUG-001</strong></td>
+        <td><span class="severidad sev-media">MEDIA</span></td>
+        <td><span class="app-badge badge-app">App</span></td>
+        <td>Contador "-255 days" negativo e incoherente con "0 days to disposal" en card de sample vencido</td>
+        <td>Home → Samples with missing info</td>
+      </tr>
+      <tr>
+        <td><strong>BUG-002</strong></td>
+        <td><span class="severidad sev-baja">BAJA</span></td>
+        <td><span class="app-badge badge-app">App</span></td>
+        <td>Subtítulo de Pickups mezcla dos frases — "provide information about the Check the status"</td>
+        <td>Pickups (#/pickups)</td>
+      </tr>
+      <tr>
+        <td><strong>BUG-003</strong></td>
+        <td><span class="severidad sev-baja">BAJA</span></td>
+        <td><span class="app-badge badge-connect">Connect</span></td>
+        <td>"pending ticket" en singular para conteos de 83, 146 y 189 — error global de pluralización</td>
+        <td>Samples · Pickups · Collection supplies</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

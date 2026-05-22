@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-39</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-39</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-37 — F-009: Mensajería de Plazo de Enrollment para USA</td></tr>
+    <tr><td>Título</td><td>Enrollment_Timeframe_USA_Screen — Mensaje 5-7 días hábiles para USA en pantalla de registro</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Cuenta de prueba</td><td>testprd37screen@yopmail.com (rol: HCP, país: United States)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-20</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que un usuario selecciona "United States" como país<br>
+  CUANDO llega al paso "Type of Registration"<br>
+  ENTONCES el sistema debe mostrar "...within 5 to 7 business days."<br>
+  Y para todos los demás países "...within 10 to 15 business days."
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Navegar a Create Account → Single User (HCP)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Ir a <code>#/create-account</code> → seleccionar "Single User (or HCP) Registration" → "Start registration"</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Formulario Step 1/2 cargado correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Completar Step 1 con país United States</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Llenar: Nombre "Test", Apellido "Screen", Email <code>testprd37screen@yopmail.com</code>, Password <code>Test@1234</code>, Phone +1 5551234568, Specialty: Neurology, <strong>Country: United States</strong>, State: Alabama, City: Abbeville, NPI: 9876543210</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Todos los campos completados y validados — botón Next habilitado</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Step 2/2 — Seleccionar "No, I do not have a Labcorp Account Number"</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>En la pantalla "Have you previously ordered a test with our laboratory for the RDSTP?", seleccionar la opción <strong>"No, I do not have a Labcorp Account Number"</strong> → Next</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe aparecer la pantalla "Type of Registration" con mensaje de plazo específico para USA</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Pantalla "Type of Registration" mostrada correctamente (paso 1/4 de lab registration)</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Verificar mensaje de plazo en pantalla "Type of Registration"</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Leer el texto asociado a la opción "Regular" en la pantalla Type of Registration</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe mostrar plazo de <strong>5 a 7 días hábiles</strong> (no 10-15) porque el país seleccionado es United States</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Texto mostrado: <strong>"We will process your request and assign you an account number within 5 to 7 business days."</strong></p>
+    <p class="ok">✅ Mensaje correcto para USA según BR-009</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-37_type_registration_usa_5to7.png" alt="Pantalla Type of Registration — 5 to 7 business days para USA">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">5</div> Verificación escenario no-USA — Brazil muestra 10-15 días</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Repetir flujo con <strong>Country: Brazil</strong> → "No, I do not have a Labcorp Account Number" → pantalla Type of Registration</p>
+    <div class="label">Resultado esperado</div>
+    <p>Para países distintos de USA debe mostrar <strong>"within 10 to 15 business days"</strong></p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Texto mostrado: <strong>"We will process your request and assign you an account number within 10 to 15 business days."</strong></p>
+    <p class="ok">✅ Diferenciación por país funcionando correctamente según BR-009</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-37_type_registration_brazil_10to15.png" alt="Pantalla Type of Registration — 10 to 15 business days para Brazil">
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-39 — PASS | USA → "5 to 7 business days" ✓ | Otros países (Brazil) → "10 to 15 business days" ✓
+</div>
+
+</body>
+</html>

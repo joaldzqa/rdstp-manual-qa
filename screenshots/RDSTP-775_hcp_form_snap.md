@@ -1,0 +1,436 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - img "logo_rdstp" [ref=e6] [cursor=pointer]
+    - generic [ref=e7]:
+      - 'heading "Today: May 15, 2026" [level=5] [ref=e9]'
+      - generic [ref=e10]:
+        - button "logo_bell +9" [ref=e118] [cursor=pointer]:
+          - img "logo_bell" [ref=e12]
+          - paragraph [ref=e120]: "+9"
+        - button "AG" [ref=e13] [cursor=pointer]
+  - generic [ref=e14]:
+    - generic:
+      - navigation "menu" [ref=e15]:
+        - generic [ref=e19]:
+          - list [ref=e20]:
+            - listitem [ref=e24]:
+              - img "Dashboard" [ref=e29] [cursor=pointer]
+            - listitem [ref=e33]:
+              - img "Samples" [ref=e38] [cursor=pointer]
+            - listitem [ref=e42]:
+              - img "Pickups" [ref=e47] [cursor=pointer]
+            - listitem [ref=e51]:
+              - img "Collection supplies" [ref=e56] [cursor=pointer]
+          - separator [ref=e57]
+          - list [ref=e58]:
+            - listitem [ref=e62]:
+              - img "Institutions" [ref=e67] [cursor=pointer]
+            - listitem [ref=e71]:
+              - img "Providers" [ref=e126] [cursor=pointer]
+            - listitem [ref=e80]:
+              - img "Patients" [ref=e85] [cursor=pointer]
+            - listitem [ref=e89]:
+              - img "Users" [ref=e94] [cursor=pointer]
+          - separator [ref=e95]
+          - list [ref=e96]:
+            - generic [ref=e99]:
+              - listitem [ref=e100]:
+                - img "Messages" [ref=e105] [cursor=pointer]
+              - paragraph [ref=e578]: "0"
+            - listitem [ref=e111]:
+              - img "Log out" [ref=e116] [cursor=pointer]
+      - main [ref=e135]:
+        - generic [ref=e140]:
+          - generic [ref=e143]:
+            - img [ref=e579]
+            - heading [level=1] [ref=e580]: Enrolled providers catalogue
+          - generic [ref=e148]:
+            - button [ref=e581] [cursor=pointer]: Health Care Providers (125)
+            - button [ref=e582] [cursor=pointer]: Hospital Institution (74)
+          - generic [ref=e153]:
+            - button [ref=e583] [cursor=pointer]:
+              - img [ref=e584]
+              - generic [ref=e156]: Add new HCP
+            - generic [ref=e159]:
+              - generic [ref=e161]:
+                - button [ref=e585] [cursor=pointer]:
+                  - img [ref=e586]
+                  - text: Export
+                - generic [ref=e165]:
+                  - generic [ref=e166] [cursor=pointer]:
+                    - img [ref=e587]
+                    - generic [ref=e168]: Filters
+                  - generic [ref=e169]:
+                    - textbox [ref=e588]:
+                      - /placeholder: Search...
+                    - button [ref=e589] [cursor=pointer]:
+                      - generic [ref=e172]: 
+              - table [ref=e176]:
+                - rowgroup [ref=e177]:
+                  - row [ref=e590]:
+                    - columnheader [ref=e591]:
+                      - generic [ref=e180]: Laboratory account number
+                    - columnheader [ref=e592]:
+                      - generic [ref=e182]: CRM number
+                    - columnheader [ref=e593]:
+                      - generic [ref=e184]: HCP name
+                    - columnheader [ref=e594]:
+                      - generic [ref=e186]: Country
+                    - columnheader [ref=e595]:
+                      - generic [ref=e188]: Hospital
+                    - columnheader [ref=e596]:
+                      - generic [ref=e190]: Email
+                    - columnheader [ref=e597]:
+                      - generic [ref=e192]: Phone
+                    - columnheader [ref=e598]:
+                      - generic [ref=e194]: Specialty
+                    - columnheader [ref=e599]:
+                      - generic [ref=e196]: Access to the platform
+                    - columnheader [ref=e197]
+                - rowgroup [ref=e198]:
+                  - row [ref=e600]:
+                    - cell [ref=e601]:
+                      - generic [ref=e202]: "12475851"
+                    - cell [ref=e602]:
+                      - generic [ref=e205]: N/A
+                    - cell [ref=e603]:
+                      - generic [ref=e208]: Alan Brito
+                    - cell [ref=e604]:
+                      - generic [ref=e211]: Argentina
+                    - cell [ref=e605]:
+                      - generic [ref=e215]: olia
+                    - cell [ref=e606]:
+                      - generic [ref=e218]: alan.brito.tbtb2@yopmail.com
+                    - cell [ref=e607]:
+                      - generic [ref=e221]: (+54)05555555555
+                    - cell [ref=e608]:
+                      - generic [ref=e224]: Cardiology
+                    - cell [ref=e609]:
+                      - generic [ref=e228]: "Yes"
+                    - cell [ref=e610]:
+                      - generic [ref=e230]:
+                        - img [ref=e611] [cursor=pointer]
+                        - img [ref=e612] [cursor=pointer]
+                  - row [ref=e613]:
+                    - cell [ref=e614]:
+                      - generic [ref=e238]: "28465454"
+                    - cell [ref=e615]:
+                      - generic [ref=e241]: N/A
+                    - cell [ref=e616]:
+                      - generic [ref=e244]: Alan Brito
+                    - cell [ref=e617]:
+                      - generic [ref=e247]: Spain
+                    - cell [ref=e618]:
+                      - generic [ref=e251]: institucion 001
+                    - cell [ref=e619]:
+                      - generic [ref=e254]: alanbritotbtbdev@yopmail.com
+                    - cell [ref=e620]:
+                      - generic [ref=e257]: (+34)05555555555
+                    - cell [ref=e621]:
+                      - generic [ref=e260]: Cardiology
+                    - cell [ref=e622]:
+                      - generic [ref=e264]: "Yes"
+                    - cell [ref=e623]:
+                      - generic [ref=e266]:
+                        - img [ref=e624] [cursor=pointer]
+                        - img [ref=e625] [cursor=pointer]
+                  - row [ref=e626]:
+                    - cell [ref=e627]:
+                      - generic [ref=e274]: "78456392"
+                    - cell [ref=e628]:
+                      - generic [ref=e277]: N/A
+                    - cell [ref=e629]:
+                      - generic [ref=e280]: Amanda in Boston
+                    - cell [ref=e630]:
+                      - generic [ref=e283]: Spain
+                    - cell [ref=e631]:
+                      - generic [ref=e287]: Hospital de Abegondo
+                    - cell [ref=e632]:
+                      - generic [ref=e290]: amandaboston@yopmail.com
+                    - cell [ref=e633]:
+                      - generic [ref=e293]: (+34)32659874
+                    - cell [ref=e634]:
+                      - generic [ref=e296]: Cardiology
+                    - cell [ref=e635]:
+                      - generic [ref=e300]: "Yes"
+                    - cell [ref=e636]:
+                      - generic [ref=e302]:
+                        - img [ref=e637] [cursor=pointer]
+                        - img [ref=e638] [cursor=pointer]
+                  - row [ref=e639]:
+                    - cell [ref=e640]:
+                      - generic [ref=e310]: "96849840"
+                    - cell [ref=e641]:
+                      - generic [ref=e313]: N/A
+                    - cell [ref=e642]:
+                      - generic [ref=e316]: Amanda Ramirez
+                    - cell [ref=e643]:
+                      - generic [ref=e319]: Spain
+                    - cell [ref=e644]:
+                      - generic [ref=e323]: institucion 004
+                    - cell [ref=e645]:
+                      - generic [ref=e326]: hcpamanda@yopmail.com
+                    - cell [ref=e646]:
+                      - generic [ref=e329]: (+61)882749233
+                    - cell [ref=e647]:
+                      - generic [ref=e332]: Neurology
+                    - cell [ref=e648]:
+                      - generic [ref=e336]: "Yes"
+                    - cell [ref=e649]:
+                      - generic [ref=e338]:
+                        - img [ref=e650] [cursor=pointer]
+                        - img [ref=e651] [cursor=pointer]
+                  - row [ref=e652]:
+                    - cell [ref=e653]:
+                      - generic [ref=e346]: "11111111"
+                    - cell [ref=e654]:
+                      - generic [ref=e349]: N/A
+                    - cell [ref=e655]:
+                      - generic [ref=e352]: Anderson Garcia
+                    - cell [ref=e656]:
+                      - generic [ref=e355]: Venezuela
+                    - cell [ref=e657]:
+                      - generic [ref=e359]: Hospital de Prueba 2
+                    - cell [ref=e658]:
+                      - generic [ref=e362]: anderson.garcia@tbtbglobal.com
+                    - cell [ref=e659]:
+                      - generic [ref=e365]: (+58)555554
+                    - cell [ref=e660]:
+                      - generic [ref=e368]: Dermatology
+                    - cell [ref=e661]:
+                      - generic [ref=e372]: "Yes"
+                    - cell [ref=e662]:
+                      - generic [ref=e374]:
+                        - img [ref=e663] [cursor=pointer]
+                        - img [ref=e664] [cursor=pointer]
+                  - row [ref=e665]:
+                    - cell [ref=e666]:
+                      - generic [ref=e382]: "89566589"
+                    - cell [ref=e667]:
+                      - generic [ref=e385]: N/A
+                    - cell [ref=e668]:
+                      - generic [ref=e388]: Anderson Garcia
+                    - cell [ref=e669]:
+                      - generic [ref=e391]: Argentina
+                    - cell [ref=e670]:
+                      - generic [ref=e395]: asdasdasdasd
+                    - cell [ref=e671]:
+                      - generic [ref=e398]: usuario.rc.pickup.tbtb@yopmail.com
+                    - cell [ref=e672]:
+                      - generic [ref=e401]: (+54)05555555555
+                    - cell [ref=e673]:
+                      - generic [ref=e404]: Cardiology
+                    - cell [ref=e674]:
+                      - generic [ref=e408]: "Yes"
+                    - cell [ref=e675]:
+                      - generic [ref=e410]:
+                        - img [ref=e676] [cursor=pointer]
+                        - img [ref=e677] [cursor=pointer]
+                  - row [ref=e678]:
+                    - cell [ref=e679]:
+                      - generic [ref=e418]: "54965184"
+                    - cell [ref=e680]:
+                      - generic [ref=e421]: N/A
+                    - cell [ref=e681]:
+                      - generic [ref=e424]: Anderson Garcia Collection
+                    - cell [ref=e682]:
+                      - generic [ref=e427]: Japan
+                    - cell [ref=e683]:
+                      - generic [ref=e431]: bBbUwYFSHh
+                    - cell [ref=e684]:
+                      - generic [ref=e434]: anderson.garcia.collection.tbtb@yopmail.com
+                    - cell [ref=e685]:
+                      - generic [ref=e437]: (+81)5551615155
+                    - cell [ref=e686]:
+                      - generic [ref=e440]: Family Medicine
+                    - cell [ref=e687]:
+                      - generic [ref=e444]: "Yes"
+                    - cell [ref=e688]:
+                      - generic [ref=e446]:
+                        - img [ref=e689] [cursor=pointer]
+                        - img [ref=e690] [cursor=pointer]
+                  - row [ref=e691]:
+                    - cell [ref=e692]:
+                      - generic [ref=e454]: "77676770"
+                    - cell [ref=e693]:
+                      - generic [ref=e457]: N/A
+                    - cell [ref=e694]:
+                      - generic [ref=e460]: Anderson S Garcia
+                    - cell [ref=e695]:
+                      - generic [ref=e463]: Colombia
+                    - cell [ref=e696]:
+                      - generic [ref=e467]: pp Bogota
+                    - cell [ref=e697]:
+                      - generic [ref=e470]: usuario.rc.sample.tbtb@yopmail.com
+                    - cell [ref=e698]:
+                      - generic [ref=e473]: (+57)1225555
+                    - cell [ref=e699]:
+                      - generic [ref=e476]: Hematology
+                    - cell [ref=e700]:
+                      - generic [ref=e480]: "Yes"
+                    - cell [ref=e701]:
+                      - generic [ref=e482]:
+                        - img [ref=e702] [cursor=pointer]
+                        - img [ref=e703] [cursor=pointer]
+                  - row [ref=e704]:
+                    - cell [ref=e705]:
+                      - generic [ref=e490]: "12475851"
+                    - cell [ref=e706]:
+                      - generic [ref=e493]: N/A
+                    - cell [ref=e707]:
+                      - generic [ref=e496]: apruebaaaaa asjajshshjs
+                    - cell [ref=e708]:
+                      - generic [ref=e499]: Argentina
+                    - cell [ref=e709]:
+                      - generic [ref=e503]: ARG
+                    - cell [ref=e710]:
+                      - generic [ref=e506]: hjajajma@g.co
+                    - cell [ref=e711]:
+                      - generic [ref=e509]: (+245)333333
+                    - cell [ref=e712]:
+                      - generic [ref=e512]: Cardiology
+                    - cell [ref=e713]:
+                      - generic [ref=e516]: "No"
+                    - cell [ref=e714]:
+                      - generic [ref=e518]:
+                        - img [ref=e715] [cursor=pointer]
+                        - img [ref=e716] [cursor=pointer]
+                  - row [ref=e717]:
+                    - cell [ref=e718]:
+                      - generic [ref=e526]: "91912347"
+                    - cell [ref=e719]:
+                      - generic [ref=e529]: N/A
+                    - cell [ref=e720]:
+                      - generic [ref=e532]: Armando Casas
+                    - cell [ref=e721]:
+                      - generic [ref=e535]: Venezuela
+                    - cell [ref=e722]:
+                      - generic [ref=e539]: Luis Razetti
+                    - cell [ref=e723]:
+                      - generic [ref=e542]: armando.casas@yopmail.com
+                    - cell [ref=e724]:
+                      - generic [ref=e545]: (+58)37266323
+                    - cell [ref=e725]:
+                      - generic [ref=e548]: Infectious Diseases
+                    - cell [ref=e726]:
+                      - generic [ref=e552]: "Yes"
+                    - cell [ref=e727]:
+                      - generic [ref=e554]:
+                        - img [ref=e728] [cursor=pointer]
+                        - img [ref=e729] [cursor=pointer]
+              - generic [ref=e559]:
+                - generic [ref=e560]: 125 results
+                - generic [ref=e562]:
+                  - button [disabled]:
+                    - generic:
+                      - img
+                  - button [disabled]:
+                    - generic:
+                      - img
+                  - generic [ref=e563]:
+                    - button [ref=e730] [cursor=pointer]: "1"
+                    - button [ref=e731] [cursor=pointer]: "2"
+                    - button [ref=e732] [cursor=pointer]: "3"
+                    - button [ref=e733] [cursor=pointer]: "4"
+                    - button [ref=e734] [cursor=pointer]: "5"
+                  - button [ref=e735] [cursor=pointer]:
+                    - img [ref=e571]
+                  - button [ref=e736] [cursor=pointer]:
+                    - img [ref=e575]
+          - text: 
+  - dialog [ref=e739]:
+    - generic [ref=e741]:
+      - button [ref=e743] [cursor=pointer]
+      - generic [ref=e745]:
+        - generic [ref=e746]:
+          - img "icon-details" [ref=e747]
+          - heading "New HCP registration" [level=1] [ref=e748]
+        - paragraph [ref=e750]: Once HCP registration is completed, the profile will be added to the HCP catalogue, allowing easy access and future updates. It will also be preloaded in the HCPs list for future requests.
+        - generic [ref=e752]:
+          - generic [ref=e753] [cursor=pointer]:
+            - text: HCP profile
+            - img [ref=e754]
+          - generic [ref=e755]:
+            - generic [ref=e756]:
+              - generic [ref=e757]:
+                - generic [ref=e758]:
+                  - generic [ref=e759]: Name*
+                  - textbox "Enter name" [ref=e760]
+                - generic [ref=e761]:
+                  - generic [ref=e762]: Last name*
+                  - textbox "Enter last name" [ref=e763]
+                - generic [ref=e766] [cursor=pointer]:
+                  - text: Country*
+                  - generic [ref=e767]:
+                    - textbox "Select country of residence"
+                    - img [ref=e768]:
+                      - img [ref=e770]
+                - generic [ref=e774] [cursor=pointer]:
+                  - text: State/Providence*
+                  - generic [ref=e775]:
+                    - textbox "Select your state or providence of residence"
+                    - img [ref=e776]:
+                      - img [ref=e778]
+                - generic [ref=e782] [cursor=pointer]:
+                  - text: City*
+                  - generic [ref=e783]:
+                    - textbox "Select city of residence"
+                    - img [ref=e784]:
+                      - img [ref=e786]
+                - generic [ref=e788]:
+                  - generic [ref=e789]: Laboratory account number*
+                  - textbox "Introduce the laboratory account number" [ref=e790]
+                - generic [ref=e793] [cursor=pointer]:
+                  - text: Specialty*
+                  - generic [ref=e794]:
+                    - textbox "Select specialty"
+                    - img [ref=e795]:
+                      - img [ref=e797]
+                - generic [ref=e800]:
+                  - generic [ref=e802] [cursor=pointer]:
+                    - text: Phone number*
+                    - generic [ref=e803]:
+                      - img
+                      - textbox "+507"
+                      - img [ref=e804]:
+                        - img [ref=e806]
+                  - textbox "Insert HCP phone number" [ref=e808]
+              - generic [ref=e810]:
+                - generic [ref=e811]: Email*
+                - textbox "Insert email" [ref=e812]
+            - generic [ref=e813]:
+              - generic [ref=e815] [cursor=pointer]:
+                - checkbox [ref=e816]
+                - img [ref=e818]
+              - generic [ref=e820]: By checking this box, I confirm that the HCP is aware of and consents to the automatic generation of this physician statement.
+            - generic: This field is required.
+        - generic [ref=e824]:
+          - generic [ref=e825] [cursor=pointer]:
+            - text: Courier information
+            - img [ref=e826]
+          - generic [ref=e829]:
+            - generic [ref=e830]:
+              - generic [ref=e831]: Phone number*
+              - textbox "Insert the number of the marken representative" [ref=e832]
+            - generic [ref=e833]:
+              - generic [ref=e834]: Toll free*
+              - textbox "Insert the toll free of the marken representative" [ref=e835]
+            - generic [ref=e836]:
+              - generic [ref=e837]: Fax*
+              - textbox "Insert the fax of the marken representative" [ref=e838]
+            - generic [ref=e839]:
+              - generic [ref=e840]: Email*
+              - textbox "Insert the email of the marken representative" [ref=e841]
+        - generic [ref=e843]:
+          - generic [ref=e844] [cursor=pointer]:
+            - text: Workplace(s)
+            - img [ref=e846]
+          - generic [ref=e850] [cursor=pointer]:
+            - text: Type of location*
+            - generic [ref=e851]:
+              - textbox "Select the type of location where this HCP works"
+              - img [ref=e852]:
+                - img [ref=e854]
+        - generic [ref=e856]:
+          - button "Cancel" [ref=e857] [cursor=pointer]
+          - button "Save" [disabled] [ref=e858]

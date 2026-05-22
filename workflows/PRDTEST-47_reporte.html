@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-47</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-47</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-46 — F-010: Actualización de Terminología Single/Multiple User</td></tr>
+    <tr><td>Título</td><td>Enrollment_RegType_Labels_Updated — Labels Single/Multiple User correctos en pantalla de registro</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-20</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que un usuario llega a la pantalla de tipo de registro (<code>#/create-account</code>)<br>
+  CUANDO se presentan las opciones de registro<br>
+  ENTONCES la primera opción debe mostrar <strong>"Single User (or HCP) Registration"</strong> con su descripción<br>
+  Y la segunda opción debe mostrar <strong>"Multiple User (or HCP) Registration"</strong> con su descripción<br>
+  <em>Escenario negativo:</em> Texto truncado a 320px — el layout debe acomodar el texto completo.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Navegar a la pantalla de tipo de registro</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>https://rdglobaldx.com/rdstp_app_prd_qa/#/create-account</code></p>
+    <div class="label">Resultado esperado</div>
+    <p>Se presenta la pantalla "Create an account" con las dos opciones de tipo de usuario</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Pantalla "Create an account" cargada correctamente con ambas opciones visibles</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar label opción 1: Single User (or HCP) Registration</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Inspeccionar el texto de la primera opción de registro</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe mostrar <strong>"Single User (or HCP) Registration"</strong> con descripción: <em>"Select this option if you are a Health Care Professional participating in the program individually."</em></p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Label correcto: <strong>"Single User (or HCP) Registration"</strong></p>
+    <p class="ok">✅ Descripción visible: "Select this option if you are a Health Care Professional participating in the program individually."</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-47_labels_clean.png" alt="Create Account — Single y Multiple User labels correctos">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar label opción 2: Multiple User (or HCP) Registration</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Inspeccionar el texto de la segunda opción de registro</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe mostrar <strong>"Multiple User (or HCP) Registration"</strong> con descripción: <em>"Select this option if you represent a hospital, institution, or administrative entity coordinating multiple HCPs using the platform."</em></p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Label correcto: <strong>"Multiple User (or HCP) Registration"</strong></p>
+    <p class="ok">✅ Descripción visible y completa — texto no truncado</p>
+    <p>Ambas opciones incluyen íconos diferenciadores y el texto completo se despliega sin cortes</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-47_labels_clean.png" alt="Create Account — ambos labels completos sin truncamiento">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Verificar escenario negativo — texto no truncado</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Verificar que el layout acomoda el texto completo sin truncamiento en resolución estándar de escritorio</p>
+    <div class="label">Resultado esperado</div>
+    <p>Ambas descripciones son legibles sin recorte visual en el diseño</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Texto completo visible en ambas opciones — ningún label truncado</p>
+    <p class="ok">✅ Layout correcto: íconos + título + descripción alineados en cada tarjeta</p>
+    <p>Verificado a resolución 1400×800px (escritorio)</p>
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-47 — PASS | "Single User (or HCP) Registration" ✓ | "Multiple User (or HCP) Registration" ✓ | Texto completo sin truncamiento ✓
+</div>
+
+</body>
+</html>

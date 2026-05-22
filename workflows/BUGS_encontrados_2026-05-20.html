@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bugs Encontrados — RDSTP PRD QA — 2026-05-20</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 980px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #DE350B; border-bottom: 3px solid #DE350B; padding-bottom: 10px; }
+  h2 { color: #DE350B; margin-top: 40px; }
+  h3 { color: #444; margin-top: 0; }
+  .meta-global { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 30px; }
+  .meta-global table { width: 100%; border-collapse: collapse; }
+  .meta-global td { padding: 5px 10px; }
+  .meta-global td:first-child { font-weight: bold; width: 160px; color: #555; }
+  .bug { border: 2px solid #DE350B; border-radius: 8px; margin-bottom: 40px; overflow: hidden; }
+  .bug-header { background: #DE350B; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .bug-id { background: white; color: #DE350B; border-radius: 6px; padding: 4px 12px; font-weight: bold; font-size: 15px; flex-shrink: 0; }
+  .bug-title { font-size: 16px; font-weight: bold; }
+  .bug-body { padding: 20px; }
+  .section { margin-bottom: 16px; }
+  .label { color: #666; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .value { font-size: 14px; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .ok { color: #00875A; font-weight: bold; }
+  .obs { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 8px; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: monospace; }
+  pre { background: #f4f5f7; padding: 12px; border-radius: 4px; font-size: 12px; overflow-x: auto; border-left: 4px solid #DE350B; }
+  .severidad { display: inline-block; border-radius: 4px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
+  .sev-alta { background: #FFEBE6; color: #BF2600; }
+  .sev-media { background: #FFFAE6; color: #7A4F01; }
+  .sev-baja { background: #EAE6FF; color: #403294; }
+  .field-row { display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 12px; }
+  .field-row > div { flex: 1; min-width: 160px; }
+  .ac-box { background: #E6F0FF; border-left: 4px solid #0052CC; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 8px 0; }
+  .resumen { background: #FFF4F4; border: 1px solid #FF8F73; border-radius: 6px; padding: 16px 20px; margin-top: 30px; }
+  .resumen table { width: 100%; border-collapse: collapse; }
+  .resumen th { background: #DE350B; color: white; padding: 8px 12px; text-align: left; }
+  .resumen td { padding: 8px 12px; border-bottom: 1px solid #fdd; vertical-align: top; }
+  .resumen tr:nth-child(even) { background: #fff8f8; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Bugs Encontrados — RDSTP PRD QA</h1>
+
+<div class="meta-global">
+  <table>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha de detección</td><td>2026-05-20</td></tr>
+    <tr><td>Detectado por</td><td>Claude (asistente QA) + José Díaz — durante ejecución de HUs PUBLICADO EN QA</td></tr>
+    <tr><td>Total de bugs</td><td>0 — BUG-001 invalidado</td></tr>
+    <tr><td>Estado</td><td>Cerrado — comportamiento confirmado como correcto</td></tr>
+  </table>
+</div>
+
+<!-- ===================== BUG 1 ===================== -->
+<h2>Bug #1 — Opción "No" en Step 2/2 muestra texto de Reference Center para United States</h2>
+
+<div class="bug">
+  <div class="bug-header" style="background:#888;">
+    <div class="bug-id" style="color:#888;">BUG-001</div>
+    <div class="bug-title">⚪ INVALIDADO — Create Account Step 2/2 — País United States muestra variante RC en opción "No" (comportamiento correcto: USA configurado como RC en admin)</div>
+  </div>
+  <div class="bug-body">
+
+    <div class="field-row">
+      <div>
+        <div class="label">Severidad</div>
+        <span class="severidad sev-media">MEDIA</span>
+      </div>
+      <div>
+        <div class="label">Flujo afectado</div>
+        <div class="value">Create Account → HCP → Step 2/2 — opción "No"</div>
+      </div>
+      <div>
+        <div class="label">HU relacionada</div>
+        <div class="value">PRDTEST-55 (F-011)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Criterio de aceptación fallido (PRDTEST-55)</div>
+      <div class="ac-box">
+        <strong>Enrollment_LabcorpAcct_NoCopy_Updated</strong> — Escenario negativo:<br>
+        <em>"Usuario de USA selecciona 'No' — ve el mensaje de asignación estándar (sin variante de RC)."</em>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Descripción</div>
+      <div class="value">
+        En el Step 2/2 del registro HCP ("Have you previously ordered a test…"), la opción
+        <strong>"No, I do not have a Labcorp Account Number"</strong> muestra el texto de la
+        <strong>variante de Reference Center (RC)</strong> cuando el país seleccionado en Step 1/2 es
+        <strong>United States</strong>. El AC de PRDTEST-55 establece explícitamente que un usuario de
+        USA debe ver el <strong>mensaje de asignación estándar</strong>, sin mención de Reference Center.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Pasos para reproducir</div>
+      <ol>
+        <li>Navegar a <code>https://rdglobaldx.com/rdstp_app_prd_qa/#/create-account</code></li>
+        <li>Seleccionar <strong>"Single User (or HCP) Registration"</strong> → "Start registration"</li>
+        <li>En Step 1/2 seleccionar <strong>Country: United States</strong> y completar los demás campos</li>
+        <li>Avanzar a Step 2/2</li>
+        <li>Observar el texto en la tarjeta <strong>"No, I do not have a Labcorp Account Number"</strong></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado esperado</div>
+      <div class="value">
+        Para <strong>United States</strong>, la opción "No" debe mostrar el mensaje de asignación estándar
+        (sin mención de Reference Center), según el AC de PRDTEST-55.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Resultado actual</div>
+      <div class="value">
+        <p class="fail">❌ Para United States, la opción "No" muestra el texto de la variante RC:</p>
+        <pre>"No, I do not have a Labcorp Account Number
+
+In your country, RDSTP operates through a designated Reference Center.
+If your enrollment is approved, your account will be linked to the
+Reference Center's Labcorp Account Number. This ensures proper
+coordination and faster test processing."</pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Evidencia visual</div>
+      <p><em>Step 2/2 con Country = United States — tarjeta "No" muestra texto RC:</em></p>
+      <img src="../screenshots/BUG-002_usa_no_card_rc_text.png" alt="BUG-001 — USA Step 2/2: opción No muestra texto de Reference Center en lugar del mensaje estándar">
+    </div>
+
+    <div class="section">
+      <div class="label">Impacto</div>
+      <div class="value">
+        <p class="obs">⚠️ El mensaje puede confundir a los HCP de United States haciéndoles creer que su cuenta será gestionada a través de un Reference Center.</p>
+        <p>La lógica condicional que selecciona el copy según el país no está diferenciando correctamente USA del resto de países con RC.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">Sugerencia de fix</div>
+      <div class="value">Verificar la lógica condicional que selecciona el copy según el país. Asegurar que <code>country === 'United States'</code> mapea al texto estándar y no al template RC.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== RESUMEN ===================== -->
+<div class="resumen">
+  <table>
+    <thead>
+      <tr>
+        <th>Bug</th>
+        <th>Severidad</th>
+        <th>Flujo</th>
+        <th>Descripción corta</th>
+        <th>HU / AC afectado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BUG-001</strong></td>
+        <td><span class="severidad sev-media">MEDIA</span></td>
+        <td>Create Account Step 2/2</td>
+        <td>Opción "No" muestra texto RC para United States (AC especifica mensaje estándar sin RC)</td>
+        <td>PRDTEST-55 — Enrollment_LabcorpAcct_NoCopy_Updated</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — RDSTP-783</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  h3 { color: #444; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .obs { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; cursor: zoom-in; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .tabla-verificacion { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-verificacion th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-verificacion td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+  .tabla-verificacion tr:nth-child(even) { background: #f9f9f9; }
+  .observacion { background: #FFFAE6; border-left: 4px solid #FF8B00; padding: 10px 15px; border-radius: 0 4px 4px 0; margin-top: 15px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>HU</td><td><strong>RDSTP-783</strong></td></tr>
+    <tr><td>Título</td><td>Connect | TRF | Display Facility Information in TRF PDF Based on Selected Facility</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP QA — https://rdglobaldx.com/rdstp_app_qa/</td></tr>
+    <tr><td>Cuenta de prueba</td><td>diego.rodriguez@tbtbglobal.com (rol: HCP)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-15</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Descripción</h2>
+<p>Verificar que al seleccionar un Facility en el TRF, los campos <strong>Facility Name, Address, City/State/ZIP y Phone</strong> aparezcan correctamente en la sección superior izquierda del PDF generado ("Sanofi Rare Disease Specialty Testing Program").</p>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Login como HCP</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/login</code> e ingresar con <code>diego.rodriguez@tbtbglobal.com</code></p>
+    <div class="label">Resultado esperado</div><p>Redirección a <code>#/home</code></p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Login exitoso — home cargado</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Crear nuevo TRF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Ir a Samples → click en "New Test Requisition Form"</p>
+    <div class="label">Resultado esperado</div><p>Formulario TRF abierto</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Formulario abierto correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Llenar datos del TRF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Paciente: <strong>aaaaaa (ID: 7777777)</strong> | Fecha: 05/15/2026 | Hora: 09:26 | Intended Use: Baseline assessment | Past Treatment History: Yes | Test Type: Laronidase (Aldurazyme) IgG Antibody</p>
+    <div class="label">Resultado esperado</div><p>Todos los campos válidos, botón Continue habilitado</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Formulario completo, Continue habilitado</p>
+    <img src="../screenshots/RDSTP-783_trf_form_completo.png" alt="TRF formulario completo">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Seleccionar Facility</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>En sección "Facility Information" → seleccionar <strong>Private practice → ajhhj</strong></p>
+    <div class="label">Resultado esperado</div><p>Facility seleccionada, aparece en resumen</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ "ajhhj" seleccionada correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">5</div> Summary Review</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Click Continue → revisar resumen del TRF</p>
+    <div class="label">Resultado esperado</div><p>Resumen muestra "Facility: ajhhj"</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Campo Facility visible en resumen</p>
+    <img src="../screenshots/RDSTP-783_summary_review.png" alt="Summary Review con Facility">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">6</div> Guardar TRF y abrir PDF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Click Save → en pantalla "TRF Saved" click en ícono de preview → se abre PDF en nueva pestaña</p>
+    <div class="label">Resultado esperado</div><p>PDF generado y abierto (RDSTP_TRF_043025)</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ PDF abierto correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">7</div> Verificar campos Facility en PDF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Revisar sección superior izquierda del PDF: "Sanofi Rare Disease Specialty Testing Program"</p>
+    <div class="label">Resultado esperado</div><p>Facility Name, Address, City/State/ZIP y Phone del Facility "ajhhj" deben aparecer</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Todos los campos aparecen correctamente</p>
+    <img src="../screenshots/RDSTP-783_pdf_facility_section.png" alt="Sección Facility en PDF — evidencia principal">
+
+    <h3>Verificación de campos (AC1 y AC2)</h3>
+    <table class="tabla-verificacion">
+      <tr><th>Campo en PDF</th><th>Valor mostrado</th><th>Estado</th></tr>
+      <tr><td>Facility name</td><td>ajhhj</td><td class="ok">✅</td></tr>
+      <tr><td>Addresss</td><td>87654</td><td class="ok">✅</td></tr>
+      <tr><td>City, State ZIP</td><td>Maroa, Amazonas 456</td><td class="ok">✅</td></tr>
+      <tr><td>Phone</td><td>+58 11114711</td><td class="ok">✅</td></tr>
+    </table>
+
+    <div class="observacion">
+      <strong>⚠️ Observación:</strong> El label "Addresss" en el PDF tiene 3 letras "s" — es un typo en el template del PDF. No afecta los datos, pero podría reportarse como bug cosmético separado.
+    </div>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">8</div> Verificación desde Connect RDSTP (Control Tower)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Login como <code>anderson.garcia@tbtbglobal.com</code> (Control Tower) → Samples → Sample 5626 (aaaaaa / IgG / 05-15-2026) → View TRF</p>
+    <div class="label">Resultado esperado</div><p>PDF accesible desde Connect con los mismos datos de Facility</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ PDF abierto — sección Facility muestra los mismos 4 campos correctamente</p>
+    <img src="../screenshots/RDSTP-783_connect_facility_section.png" alt="Facility en PDF visto desde Connect">
+  </div>
+</div>
+
+<div class="resultado pass">✅ HU RDSTP-783 — APROBADO (App + Connect)</div>
+
+<h2>Screenshots de evidencia</h2>
+<ul>
+  <li><code>screenshots/RDSTP-783_trf_form_completo.png</code> — Formulario TRF completo</li>
+  <li><code>screenshots/RDSTP-783_summary_review.png</code> — Summary Review con Facility</li>
+  <li><code>screenshots/RDSTP-783_pdf_full.png</code> — PDF completo</li>
+  <li><code>screenshots/RDSTP-783_pdf_facility_section.png</code> — Sección Facility en PDF (evidencia principal — App)</li>
+  <li><code>screenshots/RDSTP-783_connect_facility_section.png</code> — Sección Facility en PDF visto desde Connect</li>
+  <li><code>screenshots/RDSTP-783_connect_pdf_full.png</code> — PDF completo visto desde Connect</li>
+</ul>
+
+</body>
+</html>

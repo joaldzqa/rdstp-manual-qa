@@ -1,0 +1,12 @@
+# Credenciales — no versionar
+.env
+
+# Playwright MCP temporales
+.playwright-mcp/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

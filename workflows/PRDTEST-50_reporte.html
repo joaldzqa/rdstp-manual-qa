@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-50</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  h3 { color: #444; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  pre { background: #f4f5f7; padding: 10px; border-radius: 4px; font-size: 13px; border-left: 3px solid #0052CC; font-family: monospace; }
+  .tabla-tc { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-tc th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-tc td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .tabla-tc tr:nth-child(even) { background: #f9f9f9; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-50</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-46 — F-010: Actualización de Terminología Single/Multiple User</td></tr>
+    <tr><td>Título</td><td>Enrollment_RegType_FunctionalLogic — Routing funcional sin cambios tras actualización de labels</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-21</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Descripción del requerimiento</h2>
+<p>
+  F-010 actualiza los labels de las opciones de tipo de registro de <strong>"HCP"</strong> / <strong>"Hospital Institution"</strong>
+  a <strong>"Single User (or HCP) Registration"</strong> / <strong>"Multiple User (or HCP) Registration"</strong>.
+  La lógica y el routing funcional no cambian — BR-010 establece que:<br>
+  &nbsp;&nbsp;&bull; <strong>Single User</strong> → enruta al flujo HCP<br>
+  &nbsp;&nbsp;&bull; <strong>Multiple User</strong> → enruta al flujo HI (Hospital Institution)
+</p>
+
+<h2>Escenario</h2>
+<div class="gherkin">
+  DADO que el usuario selecciona cualquiera de las opciones actualizadas,<br>
+  ENTONCES el sistema debe comportarse exactamente como antes:<br>
+  &nbsp;&nbsp;"Single User" → flujo HCP · "Multiple User" → flujo HI.<br>
+  <br>
+  <em>Escenario negativo:</em> QA verifica ambos paths post-deploy — routing sin cambios.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<!-- PASO 1 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar pantalla inicial — labels actualizados visibles</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/create-account</code> y verificar que se muestran las dos opciones con los labels actualizados de F-010.</p>
+    <div class="label">Textos verificados (DOM)</div>
+    <pre>Opción 1: "Single User (or HCP) Registration"
+  → "Select this option if you are a Health Care Professional participating in the program individually."
+
+Opción 2: "Multiple User (or HCP) Registration"
+  → "Select this option if you represent a hospital, institution, or administrative entity coordinating multiple HCPs using the platform."</pre>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Ambos labels actualizados correctamente — ningún texto antiguo ("HCP" / "Hospital Institution") visible</p>
+    <p class="ok">✅ Descripciones de apoyo presentes en ambas opciones</p>
+    <p class="ok">✅ Botón "Start registration" inicia deshabilitado — se habilita al seleccionar una opción</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-50_type_selection.png" alt="Paso 1 — Pantalla de selección: ambos labels actualizados visibles">
+  </div>
+</div>
+
+<!-- PASO 2 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Path A — "Single User (or HCP) Registration" → flujo HCP</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Seleccionar <strong>"Single User (or HCP) Registration"</strong> → clic en "Start registration".</p>
+    <div class="label">Resultado esperado</div>
+    <p>El sistema debe abrir el formulario de registro <strong>Health Care Provider account</strong> (flujo HCP, Step 1/2).</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Encabezado de flujo: <strong>"Health Care Provider account"</strong> — routing correcto a HCP</p>
+    <p class="ok">✅ Progreso mostrado: <strong>1/2</strong> — consistente con el flujo HCP de 2 pasos</p>
+    <p class="ok">✅ Campos del formulario HCP: Name, Last name, Email, Password, Phone, Specialty, Country, State, City</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-50_single_user_hcp_flow.png" alt="Paso 2 — Single User: abre flujo Health Care Provider account (1/2)">
+  </div>
+</div>
+
+<!-- PASO 3 -->
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Path B — "Multiple User (or HCP) Registration" → flujo HI</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Volver a la pantalla de selección → seleccionar <strong>"Multiple User (or HCP) Registration"</strong> → clic en "Start registration".</p>
+    <div class="label">Resultado esperado</div>
+    <p>El sistema debe abrir el formulario de registro <strong>Hospital Institution account</strong> (flujo HI, Step 1/3).</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Encabezado de flujo: <strong>"Hospital Institution account"</strong> — routing correcto a HI</p>
+    <p class="ok">✅ Progreso mostrado: <strong>1/3</strong> — consistente con el flujo HI de 3 pasos</p>
+    <p class="ok">✅ Campos del formulario HI: HI account name, Country, State, City, Type of location, Institution associated, Address, Zip code, Institution email, Password, Phone</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-50_multiple_user_hi_flow.png" alt="Paso 3 — Multiple User: abre flujo Hospital Institution account (1/3)">
+  </div>
+</div>
+
+<h2>Resumen de criterios evaluados</h2>
+
+<table class="tabla-tc">
+  <thead>
+    <tr>
+      <th>Criterio</th>
+      <th>Descripción</th>
+      <th>Resultado</th>
+      <th>Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Labels actualizados visibles</td>
+      <td>"Single User (or HCP) Registration" y "Multiple User (or HCP) Registration" mostrados correctamente</td>
+      <td class="ok">✅ PASS</td>
+      <td>Labels F-010 presentes — sin texto antiguo residual</td>
+    </tr>
+    <tr>
+      <td>Routing Single User → HCP</td>
+      <td>Seleccionar "Single User" abre el flujo "Health Care Provider account" (1/2)</td>
+      <td class="ok">✅ PASS</td>
+      <td>Formulario HCP con campos estándar de HCP</td>
+    </tr>
+    <tr>
+      <td>Routing Multiple User → HI</td>
+      <td>Seleccionar "Multiple User" abre el flujo "Hospital Institution account" (1/3)</td>
+      <td class="ok">✅ PASS</td>
+      <td>Formulario HI con campos de institución hospitalaria</td>
+    </tr>
+    <tr>
+      <td>Escenario negativo (ambos paths post-deploy)</td>
+      <td>Ambos routings verificados en el entorno PRD QA</td>
+      <td class="ok">✅ PASS</td>
+      <td>Routing sin cambios — lógica BR-010 intacta</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="resultado pass">
+  ✅ PRDTEST-50 — PASS | Single User → HCP ✓ | Multiple User → HI ✓ | Routing BR-010 sin cambios ✓
+</div>
+
+</body>
+</html>

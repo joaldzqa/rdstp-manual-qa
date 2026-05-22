@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-48</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-48</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-46 — F-010: Actualización de Terminología Single/Multiple User</td></tr>
+    <tr><td>Título</td><td>Enrollment_RegType_ResponsiveLayout — Layout legible y sin disrupciones en 768px (tablet)</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-20</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que los labels actualizados están implementados<br>
+  CUANDO el usuario accede a la pantalla de tipo de registro en un dispositivo tablet (768px de ancho)<br>
+  ENTONCES los labels deben ser legibles, seguir el design system y no disrumpir el layout<br>
+  <em>Escenario negativo:</em> Layout se rompe en tablet — debe verificarse a 768px.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar layout en resolución de escritorio (baseline)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/create-account</code> en resolución 1400×800px</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Layout desktop correcto — ambas opciones visibles, texto completo, diseño coherente con el design system</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Cambiar viewport a 768px de ancho (tablet)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Redimensionar el viewport del browser a <strong>768×1024px</strong> (resolución estándar de tablet) vía Playwright <code>page.setViewportSize</code></p>
+    <div class="label">Resultado esperado</div>
+    <p>La pantalla debe ajustarse correctamente sin romper el layout ni truncar texto</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Viewport cambiado exitosamente a 768×1024px</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar layout en 768px — Single y Multiple User labels</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Capturar screenshot de la pantalla <code>#/create-account</code> a 768px de ancho</p>
+    <div class="label">Resultado esperado</div>
+    <p>Ambas opciones ("Single User (or HCP)" y "Multiple User (or HCP)") deben ser legibles; sin desbordamiento de contenido, sin superposición de elementos y sin scroll horizontal</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Layout adaptado correctamente en 768px</p>
+    <p class="ok">✅ Ambas tarjetas de registro visibles y legibles en layout vertical</p>
+    <p class="ok">✅ Texto completo sin truncamiento ni superposición</p>
+    <p class="ok">✅ Sin scroll horizontal — contenido dentro del viewport</p>
+    <p class="ok">✅ Design system conservado: colores, tipografía e íconos correctos</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-48_responsive_768px.png" alt="Create Account a 768px — layout responsive sin disrupciones">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Verificar que el escenario negativo no ocurre — layout no se rompe</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Inspeccionar visualmente la captura en 768px buscando overflow, elementos superpuestos o texto cortado</p>
+    <div class="label">Resultado esperado</div>
+    <p>Ningún elemento roto, desbordado ni oculto</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ No se detecta ruptura de layout en tablet</p>
+    <p class="ok">✅ BR-010 cumplido: el routing lógico (Single→HCP, Multiple→HI) no se ve afectado por el cambio de terminología</p>
+    <p>Viewport restaurado a 1400×800px tras la verificación</p>
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-48 — PASS | Layout 768px correcto ✓ | Texto completo legible ✓ | Sin disrupciones de diseño ✓
+</div>
+
+</body>
+</html>

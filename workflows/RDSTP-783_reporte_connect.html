@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA Connect — RDSTP-783</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok { color: #00875A; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .tabla-verificacion { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-verificacion th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-verificacion td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+  .tabla-verificacion tr:nth-child(even) { background: #f9f9f9; }
+  .badge { display: inline-block; background: #DFE1E6; color: #172B4D; border-radius: 3px; font-size: 11px; padding: 2px 6px; font-weight: bold; margin-left: 6px; vertical-align: middle; }
+  .observacion { background: #FFFAE6; border-left: 4px solid #FF8B00; padding: 10px 15px; border-radius: 0 4px 4px 0; margin-top: 15px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA — Connect (flujo completo)</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>HU</td><td><strong>RDSTP-783</strong></td></tr>
+    <tr><td>Título</td><td>Connect | TRF | Display Facility Information in TRF PDF Based on Selected Facility</td></tr>
+    <tr><td>Plataforma</td><td>Connect RDSTP QA — https://rdglobaldx.com/rdstp_connect_qa/#/</td></tr>
+    <tr><td>Cuenta de prueba</td><td>anderson.garcia@tbtbglobal.com <span class="badge">Control Tower</span></td></tr>
+    <tr><td>HCP solicitante</td><td>DiegoDos RodriguezDos</td></tr>
+    <tr><td>Paciente</td><td>aaaaaa (ID: 7777777)</td></tr>
+    <tr><td>Sample creado</td><td><strong>5628</strong></td></tr>
+    <tr><td>Facility</td><td>ajhhj (Private practice)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-15</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Descripción</h2>
+<p>Verificar que desde <strong>Connect RDSTP</strong> (rol Control Tower), al crear un nuevo sample con Facility seleccionado y generar el TRF PDF, los campos <strong>Facility Name, Address, City/State/ZIP y Phone</strong> aparecen correctamente en la sección superior izquierda del PDF.</p>
+<p>Este reporte cubre el flujo <strong>end-to-end desde Connect</strong>: creación del request → selección de Facility → generación de TRF → verificación de campos en PDF.</p>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Login como Control Tower</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a Connect RDSTP QA e ingresar con <code>anderson.garcia@tbtbglobal.com</code></p>
+    <div class="label">Resultado esperado</div><p>Redirección al dashboard de Connect</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Login exitoso — dashboard cargado</p>
+    <img src="../screenshots/RDSTP-783_connect_paso1_dashboard.png" alt="Dashboard Connect tras login como Control Tower">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Ir a Samples → Add new sample(s) request</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/samples</code> → click en botón <strong>"Add new sample(s) request"</strong> → se abre el formulario de nuevo request</p>
+    <div class="label">Resultado esperado</div><p>Formulario abierto con secciones: Requesting provider, Patient information, Sample details, Facility information</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Formulario abierto correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Llenar datos del formulario</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Completar todos los campos del request:</p>
+    <ul style="margin: 8px 0; padding-left: 20px; font-size: 14px;">
+      <li><strong>Requesting provider (HI?):</strong> No → HCP: <strong>DiegoDos RodriguezDos</strong></li>
+      <li><strong>Patient:</strong> aaaaaa (ID: 7777777)</li>
+      <li><strong>Collection date:</strong> 05/15/2026</li>
+      <li><strong>Collection time:</strong> 10:41</li>
+      <li><strong>Intended use:</strong> Baseline assessment (prior to treatment initiation)</li>
+      <li><strong>Past treatment history (ERT):</strong> Yes → Start: 05/15/2026 / End: 05/15/2026</li>
+      <li><strong>Test type:</strong> Laronidase (Aldurazyme) IgG Antibody</li>
+      <li><strong>Facility:</strong> ajhhj (Private practice — cargado automáticamente desde el HCP)</li>
+      <li><strong>Checkboxes legales:</strong> Activados</li>
+    </ul>
+    <div class="label">Resultado esperado</div><p>Formulario válido, botón Continue habilitado</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Formulario completo — HCP y paciente seleccionados, Facility ajhhj cargada automáticamente</p>
+    <img src="../screenshots/RDSTP-783C_paso1_hcp_patient.png" alt="Formulario con HCP DiegoDos RodriguezDos y paciente aaaaaa seleccionados">
+    <img src="../screenshots/RDSTP-783C_paso2_form_completo.png" alt="Formulario completo — tratamiento, test type IgG Antibody, Facility ajhhj, Continue habilitado">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Confirmar generación del TRF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Click en <strong>Continue</strong> → aparece pantalla "Proceed with TRF Generation?" mostrando el nombre del TRF a generar</p>
+    <div class="label">Resultado esperado</div><p>Página de confirmación con nombre del TRF: <code>TRF_Laronidase (Aldurazyme) IgG Antibody_aaaaaa.pdf</code></p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Confirmación mostrada con TRF correcto</p>
+    <img src="../screenshots/RDSTP-783C_paso3_after_continue.png" alt="Pantalla de confirmación Proceed with TRF Generation">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">5</div> Verificar sección Facility en el PDF generado</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Click en el ícono de preview → PDF abierto en nueva pestaña → revisar sección superior izquierda "Sanofi Rare Disease Specialty Testing Program" para verificar los campos del Facility</p>
+    <div class="label">Resultado esperado</div><p>Los 4 campos del Facility "ajhhj" aparecen correctamente en el PDF</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Todos los campos del Facility visibles y correctos</p>
+    <img src="../screenshots/RDSTP-783C_paso4_pdf_facility.png" alt="PDF TRF — sección Facility mostrando ajhhj, 87654, Maroa Amazonas 456, +58 11114711">
+
+    <h3 style="margin-top:15px;">Verificación de campos (AC1 y AC2)</h3>
+    <table class="tabla-verificacion">
+      <tr><th>Campo en PDF</th><th>Valor mostrado</th><th>Estado</th></tr>
+      <tr><td>Facility name</td><td>ajhhj</td><td class="ok">✅</td></tr>
+      <tr><td>Address</td><td>87654</td><td class="ok">✅</td></tr>
+      <tr><td>City, State ZIP</td><td>Maroa, Amazonas 456</td><td class="ok">✅</td></tr>
+      <tr><td>Phone</td><td>+58 11114711</td><td class="ok">✅</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">6</div> Sample registrado exitosamente</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Confirmar el TRF → sistema procesa y muestra modal de confirmación</p>
+    <div class="label">Resultado esperado</div><p>Modal "Sample(s) successfully registered"</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Sample registrado — modal de éxito mostrado</p>
+    <img src="../screenshots/RDSTP-783C_paso5_confirmado.png" alt="Modal Sample(s) successfully registered">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">7</div> Verificar Sample 5628 en la lista de Samples</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Cerrar modal → verificar que el nuevo sample aparece en la lista de Samples</p>
+    <div class="label">Resultado esperado</div><p>Sample 5628 visible en primer lugar — paciente aaaaaa, test IgG Antibody, estado "Pending pickup vinculation", vía "Connect"</p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Sample 5628 aparece en primer lugar de la lista con todos los datos correctos</p>
+    <img src="../screenshots/RDSTP-783C_paso6_sample_creado.png" alt="Lista de Samples — Sample 5628 en primer lugar creado desde Connect">
+  </div>
+</div>
+
+<div class="resultado">✅ HU RDSTP-783 — APROBADO desde Connect (Control Tower) — Flujo end-to-end completo</div>
+
+<h2>Screenshots de evidencia</h2>
+<ul>
+  <li><code>screenshots/RDSTP-783_connect_paso1_dashboard.png</code> — Dashboard Connect tras login</li>
+  <li><code>screenshots/RDSTP-783C_paso1_hcp_patient.png</code> — Formulario con HCP DiegoDos RodriguezDos y paciente aaaaaa</li>
+  <li><code>screenshots/RDSTP-783C_paso2_form_completo.png</code> — Formulario completo con todos los campos y Continue habilitado</li>
+  <li><code>screenshots/RDSTP-783C_paso3_after_continue.png</code> — Confirmación de generación del TRF</li>
+  <li><code>screenshots/RDSTP-783C_paso4_pdf_facility.png</code> — PDF con sección Facility (evidencia principal)</li>
+  <li><code>screenshots/RDSTP-783C_paso5_confirmado.png</code> — Modal "Sample(s) successfully registered"</li>
+  <li><code>screenshots/RDSTP-783C_paso6_sample_creado.png</code> — Sample 5628 en lista de Samples</li>
+</ul>
+
+</body>
+</html>

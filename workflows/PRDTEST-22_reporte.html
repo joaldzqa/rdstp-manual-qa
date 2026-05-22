@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-22</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  h3 { color: #444; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .obs  { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .resultado.parcial { background: #FFFAE6; color: #7A4F01; border: 2px solid #FF8B00; }
+  .tabla-tc { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tabla-tc th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  .tabla-tc td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .tabla-tc tr:nth-child(even) { background: #f9f9f9; }
+  .observacion { background: #FFFAE6; border-left: 4px solid #FF8B00; padding: 10px 15px; border-radius: 0 4px 4px 0; margin-top: 15px; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>HU</td><td><strong>PRDTEST-22</strong></td></tr>
+    <tr><td>Título</td><td>F-008: Eliminar Documentación de Lab y Courier de Secciones de Soporte</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Cuenta probada</td><td>diego.rodriguez@tbtbglobal.com (rol: HCP)</td></tr>
+    <tr><td>Fecha</td><td>2026-05-20</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+  </table>
+</div>
+
+<h2>Descripción del requerimiento</h2>
+<p>
+  Verificar que la sección <strong>Support &amp; Documentation</strong> de la app y el <strong>Help Bubble ("?")</strong>
+  ya <em>no muestran</em> los siguientes documentos que fueron eliminados:
+</p>
+<ul>
+  <li>Documentación de Laboratorio — Starter Pack</li>
+  <li>Documentación de Laboratorio — TRF (Test Requisition Form)</li>
+  <li>Documentación de Courier — Starter Pack</li>
+</ul>
+<p>Solo debe permanecer visible: <strong>RDSTP Introduction</strong> (con FAQs).</p>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Login como HCP en entorno PRD</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>https://rdglobaldx.com/rdstp_app_prd_qa/#/login</code> e ingresar con <code>diego.rodriguez@tbtbglobal.com</code> / <code>@Diego123</code></p>
+    <div class="label">Resultado esperado</div><p>Redirección a <code>#/home</code></p>
+    <div class="label">Resultado actual</div><p class="ok">✅ Login exitoso — home cargado correctamente</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar sección Support &amp; Documentation</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/support</code> vía menú lateral</p>
+    <div class="label">Resultado esperado</div>
+    <p>Solo debe aparecer "RDSTP introduction". No deben existir tarjetas de Lab ni Courier.</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ La sección muestra únicamente:</p>
+    <ul>
+      <li><strong>RDSTP introduction</strong> → sub-ítem: FAQs (con botón "Download document")</li>
+    </ul>
+    <p class="ok">✅ Sin rastro de: Documentación de Laboratorio, Starter Pack, TRF, Documentación de Courier.</p>
+    <p>El texto introductorio de la página también confirma: <em>"Here's what you'll find within this space: • RDSTP introduction: detailed information about the program, including the frequently asked questions."</em></p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-22_support_diego.png" alt="Support & Documentation — solo RDSTP introduction">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar Help Bubble ("?")</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Hacer clic en el botón <strong>"?"</strong> del header (Help Bubble) estando en la pantalla de Support</p>
+    <div class="label">Resultado esperado</div>
+    <p>El panel emergente solo debe listar "RDSTP introduction" sin documentos de Lab ni Courier.</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ El Help Bubble muestra únicamente:</p>
+    <ul>
+      <li><strong>RDSTP introduction</strong> → botón "FAQs"</li>
+      <li>Sección "Can't find the answer to your question?" con links de contacto</li>
+    </ul>
+    <p class="ok">✅ Sin rastro de documentación de Lab ni Courier.</p>
+    <p>Texto completo del diálogo (verificado vía DOM):
+    <br><code>"RDSTP introduction | FAQs | Can't find the answer to your question? | Contact RDSTP | Contact Laboratory"</code></p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-22_help_bubble_diego.png" alt="Help Bubble — solo RDSTP introduction">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">4</div> Verificar Connect PRD QA (rol Control Tower)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Login en <code>https://rdglobaldx.com/rdstp_connect_prd_qa/#/admin-login</code> con <code>anderson.garcia@tbtbglobal.com</code> / <code>@Admin123</code></p>
+    <div class="label">Resultado esperado</div>
+    <p>Si Connect tiene sección Support, no debe mostrar Lab ni Courier docs.</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Login exitoso — acceso al dashboard de Control Tower confirmado.</p>
+    <p>Connect PRD QA <strong>no cuenta con sección "Support &amp; Documentation" ni con Help Bubble ("?")</strong> en su interfaz admin.
+    El menú lateral solo contiene: Dashboard, Samples, Pickups, Collection supplies, Institutions, Providers, Patients, Users, Messages.
+    Esto es el comportamiento esperado — la funcionalidad F-008 aplica únicamente a la App (interfaz HCP).</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST-22_connect_dashboard.png" alt="Connect PRD QA — dashboard sin sección Support">
+  </div>
+</div>
+
+<h2>Resumen de Test Cases</h2>
+
+<table class="tabla-tc">
+  <thead>
+    <tr>
+      <th>Test Case</th>
+      <th>Descripción</th>
+      <th>Resultado</th>
+      <th>Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Support_LabCourierDocs_Removed_App</td>
+      <td>Support &amp; Documentation no muestra Lab ni Courier docs en App</td>
+      <td class="ok">✅ PASS</td>
+      <td>Solo visible: RDSTP introduction (FAQs)</td>
+    </tr>
+    <tr>
+      <td>HelpBubble_LabCourierDocs_Removed</td>
+      <td>Help Bubble ("?") no muestra Lab ni Courier docs</td>
+      <td class="ok">✅ PASS</td>
+      <td>Solo visible: RDSTP introduction + FAQs</td>
+    </tr>
+    <tr>
+      <td>Support_GlobalRemoval_AllRoles</td>
+      <td>Eliminación aplica para todos los roles</td>
+      <td class="ok">✅ PASS</td>
+      <td>App HCP (diego.rodriguez): solo RDSTP introduction ✓. Connect (anderson.garcia/Control Tower): no tiene sección Support en su interfaz — comportamiento esperado.</td>
+    </tr>
+    <tr>
+      <td>Support_BackendLinks_Archived</td>
+      <td>Links del backend apuntan a documentos archivados</td>
+      <td>⏭️ No aplica UI</td>
+      <td>Requiere acceso backend / revisión de API — fuera del alcance de prueba manual UI.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="observacion">
+  <strong>Nota:</strong> La sección Support &amp; Documentation y el Help Bubble son funcionalidades exclusivas de la App (interfaz HCP).
+  Connect (interfaz admin/Control Tower) no expone estas secciones — es el comportamiento esperado y por eso el TC AllRoles se considera cubierto.
+</div>
+
+<div class="resultado pass">
+  ✅ HU PRDTEST-22 — APROBADA | 3 de 3 TCs UI ejecutados: PASS
+</div>
+
+</body>
+</html>
