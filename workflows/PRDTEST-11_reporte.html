@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-11</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .highlight { background: #FFEBE6; padding: 3px 6px; border-radius: 3px; font-family: monospace; color: #DE350B; font-weight: bold; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-11</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-7 — F-002: PDF del TRF — Campos Adicionales del Perfil del Médico</td></tr>
+    <tr><td>Título</td><td>TRF_ConditionalDisplay_EmptyFields — Campos vacíos omitidos sin placeholders</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>diego.rodriguez@tbtbglobal.com</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que algunos campos son opcionales,<br>
+  ENTONCES el sistema debe omitir campos vacíos<br>
+  Y no mostrar placeholders o etiquetas vacías<br>
+  Y mantener el espaciado visual correcto.<br><br>
+  <em>Escenario negativo:</em> Todos los campos opcionales faltantes — el PDF se renderiza limpiamente sin gaps.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Abrir PDF de TRF con campos de Facility sin datos y verificar renderizado</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Abrir el PDF de un TRF enviado cuya sección Facility no tiene datos (usuario diego.rodriguez sin workplace vinculado al TRF)</p>
+    <div class="label">Resultado esperado</div>
+    <p>Los campos opcionales vacíos deben estar completamente omitidos del PDF — sin etiquetas huérfanas, sin filas en blanco, sin placeholders. El documento debe renderizarse limpiamente.</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ El PDF muestra las etiquetas de los campos vacíos como texto flotante sin valor:</p>
+    <ul>
+      <li><span class="highlight">Facility name</span> — etiqueta visible, valor vacío</li>
+      <li><span class="highlight">Addresss</span> — etiqueta visible, valor vacío <em>(además con typo: 3 s's)</em></li>
+      <li><span class="highlight">City, State ZIP</span> — etiqueta visible, valor vacío</li>
+      <li><span class="highlight">Phone</span> — etiqueta visible, valor vacío</li>
+    </ul>
+    <p class="fail">Las etiquetas ocupan espacio en el PDF generando gaps visuales y confusión, en lugar de omitirse cuando no hay dato.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_submitted_pdf.png" alt="PDF TRF — etiquetas vacías visibles en sección Facility Information">
+    <img src="../screenshots/PRDTEST7_pdf_zoom_top.png" alt="Zoom encabezado PDF — etiquetas Facility name, Addresss, City State ZIP, Phone sin datos">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar en TRF pendiente — comportamiento consistente</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Revisar el mismo comportamiento en el PDF de un TRF en estado "Pending" (creado 05/07/2026)</p>
+    <div class="label">Resultado esperado</div>
+    <p>Si el comportamiento es un bug del template, debe repetirse en todos los TRFs</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ Mismo problema confirmado en TRF pendiente — las 4 etiquetas vacías aparecen en ambos estados. El problema está en el template del PDF, no en el estado del TRF.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_pdf_pending.png" alt="PDF TRF pendiente — mismo comportamiento de etiquetas vacías">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar typo en el template del PDF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Inspeccionar el texto de la etiqueta "Address" en el PDF</p>
+    <div class="label">Resultado esperado</div>
+    <p>La etiqueta debe decir <strong>"Address"</strong> (2 s's)</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ La etiqueta tiene un typo: aparece como <span class="highlight">Addresss</span> (3 s's) — error en el template del PDF</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_pdf_zoom_top.png" alt="Zoom — typo Addresss con 3 s's visible en encabezado del PDF">
+  </div>
+</div>
+
+<div class="resultado fail">
+  ❌ PRDTEST-11 — FAIL | Etiquetas vacías visibles en sección Facility (Facility name / Addresss / City, State ZIP / Phone) · Typo "Addresss" en template del PDF
+</div>
+
+</body>
+</html>

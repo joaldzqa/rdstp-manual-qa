@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-9</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .callout { background: #FFF7D6; border-left: 4px solid #FF8B00; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-9</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-7 — F-002: PDF del TRF — Campos Adicionales del Perfil del Médico</td></tr>
+    <tr><td>Título</td><td>TRF_FacilityInfo_FromWorkplace — Facility Info agrupada bajo "Facility Information"</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>diego.rodriguez@tbtbglobal.com</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que el médico tiene un workplace registrado,<br>
+  CUANDO se genera el TRF,<br>
+  ENTONCES Nombre de Facility, Dirección, Ciudad/Estado/ZIP deben aparecer agrupados bajo "Facility Information".<br><br>
+  <em>Escenario negativo:</em> Workplace existe pero campos de dirección vacíos — sección muestra solo Nombre de Facility, sin filas vacías.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar workplaces registrados en el perfil del médico</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/profile</code> y revisar la sección de workplaces</p>
+    <div class="label">Resultado esperado</div>
+    <p>El médico debe tener al menos un workplace registrado con nombre, dirección y ciudad</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ El médico tiene <strong>5 workplaces registrados</strong>: ajhhj, dcvdsdd, HospitalMaroa, Private practica Argentina, TestttttSebas</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_profile_diego.png" alt="Perfil de diego.rodriguez — 5 workplaces registrados">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Revisar si el formulario de creación de TRF permite seleccionar un workplace del perfil</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/samples</code> → New Test Requisition Form → revisar la sección "Facility information"</p>
+    <div class="label">Resultado esperado</div>
+    <p>El formulario debe ofrecer una forma de vincular el TRF con un workplace específico del perfil del médico</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ La sección "Facility information" del formulario solo contiene:</p>
+    <ul>
+      <li>Radio buttons genéricos: <strong>"Private practice"</strong> y <strong>"Hospital"</strong></li>
+      <li>Campo de texto "Observation" (opcional)</li>
+    </ul>
+    <p class="fail">No existe ningún selector para elegir un workplace específico del perfil — los datos de los workplaces registrados no son accesibles durante la creación del TRF.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_creation_form.png" alt="Formulario New TRF — sección Facility con solo radio buttons genéricos">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar sección Facility Information en el PDF del TRF generado</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Abrir el PDF de un TRF ya enviado y revisar la sección "Facility Information"</p>
+    <div class="label">Resultado esperado</div>
+    <p>La sección debe mostrar: Nombre de Facility + Dirección + Ciudad/Estado/ZIP del workplace seleccionado</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ La sección "Facility Information" del PDF muestra únicamente etiquetas vacías:</p>
+    <ul>
+      <li><strong>Facility name</strong> — sin valor</li>
+      <li><strong>Addresss</strong> — sin valor (además tiene un typo: 3 s's)</li>
+      <li><strong>City, State ZIP</strong> — sin valor</li>
+      <li><strong>Phone</strong> — sin valor</li>
+    </ul>
+    <p>No se imprime ningún dato de ninguno de los 5 workplaces del médico.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_submitted_pdf.png" alt="PDF TRF — sección Facility Information completamente vacía">
+    <img src="../screenshots/PRDTEST7_pdf_zoom_top.png" alt="Zoom — Facility name, Address, City State ZIP, Phone sin datos">
+  </div>
+</div>
+
+<div class="callout">
+  <strong>⚠ Hallazgo adicional:</strong> El typo <strong>"Addresss"</strong> (3 s's) aparece en el template del PDF. Reportado en PRDTEST-11.
+</div>
+
+<div class="resultado fail">
+  ❌ PRDTEST-9 — FAIL | El formulario no permite seleccionar workplace del perfil · La sección Facility en el PDF aparece completamente vacía
+</div>
+
+</body>
+</html>

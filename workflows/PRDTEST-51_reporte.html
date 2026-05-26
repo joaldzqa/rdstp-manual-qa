@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-51</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .callout { background: #E3FCEF; border-left: 4px solid #00875A; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-51</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-49 — F-005: Mover Campo Facility de Pickup a Creación de TRF (Connect)</td></tr>
+    <tr><td>Título</td><td>TRF_FacilityField_Mandatory_Connect — Campo Facility obligatorio en creación de TRF (Connect)</td></tr>
+    <tr><td>Ambiente</td><td>Connect RDSTP PRD QA — https://rdglobaldx.com/rdstp_connect_prd_qa</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>qa.connectprd@yopmail.com (Control Tower)</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que un usuario Connect inicia una solicitud de TRF,<br>
+  CUANDO completa el formulario,<br>
+  ENTONCES el campo Facility debe mostrarse y ser obligatorio.<br><br>
+  <em>Escenario negativo:</em> Facility no seleccionada — envío bloqueado.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Abrir New sample(s) request y verificar sección Facility para cuenta HI</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/samples</code> → botón "Add new sample" → seleccionar "Requested by an HI? = Yes" → inspeccionar sección "Requesting provider"</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe existir un campo/selector "Facility" visible y marcado como obligatorio</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Al seleccionar "Requested by an HI? = Yes", aparece el campo <strong>"Hospital institution*"</strong> en la sección "Requesting provider". El campo es un dropdown de búsqueda con placeholder "Search the HI by name, country or city" y está marcado como obligatorio (asterisco). Al dejarlo vacío muestra "This field is required".</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST51_connect_trf_hi_hospital_institution.png" alt="Campo Hospital institution* en TRF Connect — requerido, searchable dropdown">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar comportamiento para cuenta HCP (Requested by an HI? = No)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Seleccionar "Requested by an HI? = No" e inspeccionar el formulario completo</p>
+    <div class="label">Resultado esperado</div>
+    <p>Para HCP, el campo Facility de HI no debe aparecer; el flujo no debe romperse</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Al seleccionar "No", aparece el campo <strong>"HCP full name*"</strong> (selector de HCP por nombre, especialidad o ciudad) pero no hay campo Facility explícito para HCP. Los campos del formulario para HCP son: HCP full name*, Patient information, Sample details, Test type. Este comportamiento es consistente con el diseño de Connect donde el tipo de facility del HCP queda implícito en su perfil registrado.</p>
+    <div class="label">Nota</div>
+    <p class="warn">⚠️ La ausencia de campo Facility para HCP en Connect (vs. radio buttons en App) es un gap de especificación documentado en el análisis de PRDTEST-17. No se considera fallo de este TC que evalúa el path HI.</p>
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-51 — PASS | Campo "Hospital institution*" presente y obligatorio en TRF Connect para solicitudes HI · Dropdown searchable por nombre/país/ciudad · Comportamiento correcto para cuentas Hospital Institution
+</div>
+
+</body>
+</html>

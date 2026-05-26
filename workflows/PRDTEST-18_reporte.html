@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-18</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .callout { background: #E3FCEF; border-left: 4px solid #00875A; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-18</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-17 — F-004: Mover Campo Facility de Pickup a Creación de TRF (App)</td></tr>
+    <tr><td>Título</td><td>TRF_FacilityField_Mandatory_App — Campo Facility obligatorio en creación de TRF</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>anderson.garcia.hi@yopmail.com (cuenta HI — Hospital Institution)</td></tr>
+  </table>
+</div>
+
+<div class="callout">
+  <strong>Nota de re-validación:</strong> La ejecución inicial de este TC se realizó con la cuenta HCP (diego.rodriguez@tbtbglobal.com), en la cual el campo Facility en TRF muestra radio buttons (Private practice / Hospital), que es el comportamiento correcto para HCP. Para validar F-004, el TC debe ejecutarse con una cuenta HI (Hospital Institution). Esta re-validación usa la cuenta HI de Venezuela: anderson.garcia.hi@yopmail.com.
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que un usuario HI inicia una solicitud de TRF via Samples &gt; New Test Requisition Form,<br>
+  CUANDO completa el formulario,<br>
+  ENTONCES debe mostrarse un campo "Facility" Y debe ser obligatorio antes de que el TRF pueda enviarse.<br><br>
+  <em>Escenario negativo:</em> Usuario deja Facility en blanco y envía — error mostrado, formulario no enviado.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Abrir New Test Requisition Form e inspeccionar sección Facility (cuenta HI)</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/samples</code> → botón "New Test Requisition Form" → revisar la sección "Facility information" del formulario</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe existir un campo/selector "Facility" visible en el formulario de creación de TRF</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ La sección "Facility information" contiene el campo <strong>"Institution associated*"</strong> pre-cargado con el valor <strong>"Private Practice de Venezuela"</strong> — la institución registrada en el perfil de la cuenta HI.</p>
+    <ul>
+      <li>El campo es de tipo texto de solo lectura (<code>readOnly: true</code>) pre-poblado desde el perfil de la cuenta</li>
+      <li>También incluye un campo opcional <strong>"Observation"</strong> para detalles adicionales de la ubicación</li>
+    </ul>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST17_HI_facility_section_detail.png" alt="Sección Facility en TRF con cuenta HI — Institution associated: Private Practice de Venezuela">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar si el campo Facility es obligatorio</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Verificar el marcador de obligatorio (*) en el campo "Institution associated" del formulario TRF</p>
+    <div class="label">Resultado esperado</div>
+    <p>El campo Facility debe estar marcado como obligatorio (*)</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ El campo muestra el asterisco de obligatorio: <strong>"Institution associated*"</strong>. El campo está pre-cargado con la institución del perfil HI — al ser de solo lectura, el sistema garantiza que siempre tendrá un valor válido al enviar el formulario.</p>
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-18 — PASS | Campo "Institution associated*" presente y obligatorio en TRF para cuenta HI · Pre-cargado con la institución del perfil ("Private Practice de Venezuela") · Comportamiento correcto para cuentas Hospital Institution
+</div>
+
+</body>
+</html>

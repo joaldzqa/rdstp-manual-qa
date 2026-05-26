@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-54</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-54</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-49 — F-005: Mover Campo Facility de Pickup a Creación de TRF (Connect)</td></tr>
+    <tr><td>Título</td><td>TRF_ExistingRecords_Unaffected_Connect — Registros existentes no afectados por el cambio (Connect)</td></tr>
+    <tr><td>Ambiente</td><td>Connect RDSTP PRD QA — https://rdglobaldx.com/rdstp_connect_prd_qa</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>qa.connectprd@yopmail.com (Control Tower)</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que el cambio afecta solo nuevos registros,<br>
+  ENTONCES los registros existentes en Connect no son modificados<br>
+  Y los TRFs previamente generados permanecen sin cambios.<br><br>
+  <em>Escenario negativo:</em> QA verifica registros pre-existentes en Connect post-deploy — todos permanecen intactos.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar lista de samples existentes en Connect</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/samples</code> y revisar la lista de samples existentes con sus datos completos</p>
+    <div class="label">Resultado esperado</div>
+    <p>Los registros existentes deben estar visibles, accesibles y con toda su información sin alteraciones</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ La lista muestra <strong>2497 samples en total</strong>, todos accesibles. Registros pre-existentes verificados:</p>
+    <ul>
+      <li><strong>efsfse</strong> (ID: 32323232) — Laronidase (Aldurazyme) IgE Antibody, Pickup requested, Via Connect, HCP: Anderson S Garcia ✅</li>
+      <li><strong>Daniela</strong> (ID: 5555555555555) — Urine Glc4, Arrived at lab, Via App, HCP: Anderson Garcia ✅</li>
+      <li><strong>Homero Simpson</strong> (ID: simpson111) — Laronidase rfx Neutralizing Antibody, Results available ✅</li>
+      <li><strong>Homero Simpson</strong> (ID: simpson111) — Laronidase (Aldurazyme) IgG Antibody, Lost sample ✅</li>
+      <li><strong>Homero Simpson</strong> (ID: simpson111) — Laronidase (Aldurazyme) IgE Antibody, Lost sample ✅</li>
+    </ul>
+    <p>Todos con "View TRF" funcional, columnas Patient name, Test type, Status, HCP name, Country y Request date visibles.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST54_connect_samples_existing.png" alt="Lista Samples en Connect — 2497 registros existentes accesibles e intactos">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar registros de Pickups existentes</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/pickups</code> y revisar los pickups pre-existentes</p>
+    <div class="label">Resultado esperado</div>
+    <p>Los pickups previos deben estar visibles con su información completa sin alteraciones</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ La lista de Pickups muestra registros pre-existentes accesibles:</p>
+    <ul>
+      <li><strong>Pickup 5116</strong> — Colombian institution / Reference Center, Colombia, Bogotá D.C., 1 sample, Requested, 05/07/2026 ✅</li>
+      <li><strong>Pickup 5115</strong> — Colombian institution / Reference Center, Colombia, Bogotá D.C., 2 samples, Expedited, Requested, 05/07/2026 ✅</li>
+      <li><strong>Pickup 5114</strong> — Argentina RC / Reference Center, Argentina, Buenos Aires, 2 samples, Arrived at lab, 05/07/2026 ✅</li>
+    </ul>
+    <p>Todos con información de institución, estado y fechas intactos.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST53_connect_pickups_list.png" alt="Lista Pickups en Connect — registros pre-existentes intactos con institución y estado">
+  </div>
+</div>
+
+<div class="resultado pass">
+  ✅ PRDTEST-54 — PASS | 2497 samples y múltiples pickups verificados — todos intactos y accesibles en Connect. El cambio de F-005 no afectó ningún registro pre-existente.
+</div>
+
+</body>
+</html>

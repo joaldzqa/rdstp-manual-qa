@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-8</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-8</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-7 — F-002: PDF del TRF — Campos Adicionales del Perfil del Médico</td></tr>
+    <tr><td>Título</td><td>TRF_LabcorpAcctNum_FromProfile — Labcorp Account Number en PDF desde perfil</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>diego.rodriguez@tbtbglobal.com</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que se genera un TRF,<br>
+  CUANDO el usuario tiene un Labcorp Account Number en su perfil,<br>
+  ENTONCES debe aparecer en el PDF bajo "Labcorp Account Number".<br><br>
+  <em>Escenario negativo:</em> Usuario sin account number — campo aparece en blanco, sin error.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar Labcorp Account Number en el perfil del médico</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/profile</code> y revisar el campo "Laboratory account number"</p>
+    <div class="label">Resultado esperado</div>
+    <p>El perfil del médico tiene un Account Number registrado que debería reflejarse en el PDF del TRF</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Labcorp Account Number en perfil: <strong>12475851</strong></p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_profile_diego.png" alt="Perfil de diego.rodriguez — Laboratory account number 12475851">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Abrir PDF de un TRF generado y verificar campo Account #</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Abrir el PDF de un TRF generado desde <code>#/samples</code> → View details → View TRF</p>
+    <div class="label">Resultado esperado</div>
+    <p>El campo "Account #" en el encabezado del PDF debe mostrar <strong>12475851</strong></p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ El campo "Account #" aparece completamente vacío en el PDF — no se imprime el valor del perfil</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_submitted_pdf.png" alt="PDF TRF — campo Account # vacío">
+    <img src="../screenshots/PRDTEST7_pdf_zoom_top.png" alt="Zoom encabezado PDF — Account # vacío confirmado">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar tanto en TRF pendiente como en TRF enviado</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Revisar el mismo campo en el PDF de un TRF en estado "Pending" (creado 05/07/2026)</p>
+    <div class="label">Resultado esperado</div>
+    <p>En ambos estados el Account # debe mostrarse</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ Campo vacío también en TRF pendiente — el problema es consistente en ambos estados</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_pdf_pending.png" alt="PDF TRF pendiente — Account # vacío igualmente">
+  </div>
+</div>
+
+<div class="resultado fail">
+  ❌ PRDTEST-8 — FAIL | Account # vacío en PDF a pesar de tener valor 12475851 en el perfil
+</div>
+
+</body>
+</html>

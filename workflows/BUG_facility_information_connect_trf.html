@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Bug — Facility Information faltante en TRF Connect</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #DE350B; border-bottom: 3px solid #DE350B; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #DE350B; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #DE350B; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .callout-bug { background: #FFEBE6; border-left: 4px solid #DE350B; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  .callout-info { background: #E6F0FF; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Bug QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Tipo</td><td><strong style="color:#DE350B">BUG</strong></td></tr>
+    <tr><td>Título</td><td><strong>Connect — Sección "Facility information" (Workplace y Observation*) no aparece en formulario de creación de TRF para Control Tower</strong></td></tr>
+    <tr><td>TC relacionado</td><td>PRDTEST-51 — TRF_FacilityField_Mandatory_Connect</td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-49 — F-005: Mover Campo Facility de Pickup a Creación de TRF (Connect)</td></tr>
+    <tr><td>Módulo</td><td>Connect RDSTP PRD QA — New sample(s) request (sección Requesting provider)</td></tr>
+    <tr><td>Ambiente</td><td>Connect RDSTP PRD QA — https://rdglobaldx.com/rdstp_connect_prd_qa</td></tr>
+    <tr><td>Fecha</td><td>2026-05-26</td></tr>
+    <tr><td>Reportado por</td><td>José Díaz</td></tr>
+    <tr><td>Severidad</td><td>Alta — usuarios Control Tower no pueden ingresar datos de Facility (Workplace y Observation*) al crear TRFs en Connect</td></tr>
+  </table>
+</div>
+
+<div class="callout-bug">
+  <strong>Descripción:</strong> En el formulario <strong>"New sample(s) request"</strong> de Connect, al seleccionar <strong>"Requested by an HI? = Yes"</strong> y escoger un Hospital institution, la sección <strong>"Facility information"</strong> con los campos <strong>Workplace</strong> y <strong>Observation*</strong> <strong>no aparece</strong>. El diseño de F-005 requiere que esta sección esté disponible en la creación del TRF desde Connect. Sin ella, no es posible registrar los detalles de ubicación de la facilidad (piso, consultorio, sala, etc.) al momento de generar el TRF.
+</div>
+
+<h2>Campo afectado</h2>
+<p>Ubicación: <strong>New sample(s) request</strong> → sección <strong>"Requesting provider"</strong> → tras seleccionar <strong>"Requested by an HI? = Yes"</strong> + Hospital institution</p>
+<p>Campos ausentes: <strong>Workplace</strong> y <strong>Observation*</strong> (sección "Facility information")</p>
+
+<h2>Pasos para reproducir</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Acceder al formulario de creación de TRF en Connect</div>
+  <div class="paso-body">
+    <div class="label">Pasos</div>
+    <p>1. Ingresar a Connect PRD QA con rol Control Tower (qa.connectprd@yopmail.com)</p>
+    <p>2. Navegar a Samples → botón <strong>"Add new sample"</strong></p>
+    <p>3. En la sección <strong>"Requesting provider"</strong>, seleccionar <strong>"Requested by an HI? = Yes"</strong></p>
+    <p>4. En el campo <strong>"Hospital institution*"</strong>, buscar y seleccionar una institución (ej. Clinica Porto azul | Colombia | Barranquilla)</p>
+    <p>5. Observar los campos que aparecen en la sección</p>
+    <div class="label">Resultado esperado</div>
+    <p>Debe aparecer la sección <strong>"Facility information"</strong> con los campos:</p>
+    <ul>
+      <li><strong>Workplace</strong> — nombre del hospital/institución</li>
+      <li><strong>Observation*</strong> — detalles adicionales de ubicación (piso, consultorio, sala, etc.)</li>
+    </ul>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ Tras seleccionar Hospital institution, únicamente aparecen los campos:</p>
+    <ul>
+      <li>Labcorp account number* (autocompletado)</li>
+      <li>Country* (autocompletado)</li>
+      <li>State/Province* (autocompletado)</li>
+      <li>Selector de HCP</li>
+    </ul>
+    <p class="fail">La sección <strong>"Facility information"</strong> con <strong>Workplace</strong> y <strong>Observation*</strong> no aparece en ningún punto del formulario para el rol Control Tower.</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST51_connect_trf_hi_hospital_institution.png" alt="Formulario TRF Connect con HI=Yes — solo Hospital institution*, Labcorp account, Country y State. Sin sección Facility information.">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar que la sección sí existe en Connect (otro rol/vista)</div>
+  <div class="paso-body">
+    <div class="label">Contexto</div>
+    <p>La sección <strong>"Facility information"</strong> con Workplace y Observation* existe en Connect y es visible desde otros roles o vistas de la plataforma, pero no está implementada en el formulario de creación de TRF para el rol Control Tower.</p>
+    <div class="label">Evidencia del diseño esperado</div>
+    <div class="callout-info">
+      La sección esperada muestra:<br>
+      <strong>Facility information</strong><br>
+      • Workplace — nombre del hospital (ej. "Workplace 1 (name of the hospital)")<br>
+      • Observation* — datos de ubicación (ej. "Consultory 3, Floor 4")
+    </div>
+  </div>
+</div>
+
+<h2>Impacto</h2>
+<ul>
+  <li>Usuarios Control Tower en Connect no pueden ingresar información de ubicación de la facilidad (Workplace, Observation*) al crear TRFs</li>
+  <li>El campo <strong>Observation*</strong> está marcado como obligatorio en el diseño — su ausencia impide el registro completo del TRF</li>
+  <li>El TC <strong>PRDTEST-51</strong> debe cambiar su veredicto a <strong>FAIL</strong></li>
+  <li>Afecta todos los TRFs creados por Control Tower para solicitudes HI en Connect PRD QA</li>
+</ul>
+
+<div class="resultado fail">
+  ❌ BUG CONFIRMADO — Sección "Facility information" (Workplace + Observation*) no aparece en formulario de TRF Connect para Control Tower
+</div>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Análisis de Gaps — PRDTEST-17 y TCs asociados</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 40px; border-bottom: 1px solid #C1C7D0; padding-bottom: 6px; }
+  h3 { color: #344563; margin-top: 25px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 200px; color: #555; }
+  .gap { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 24px; overflow: hidden; }
+  .gap-header { padding: 12px 18px; display: flex; align-items: flex-start; gap: 12px; }
+  .gap-header.critico { background: #FFEBE6; border-left: 5px solid #DE350B; }
+  .gap-header.importante { background: #FFF7D6; border-left: 5px solid #FF8B00; }
+  .gap-header.menor { background: #E3FCEF; border-left: 5px solid #00875A; }
+  .gap-tag { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 3px; white-space: nowrap; margin-top: 2px; }
+  .tag-critico { background: #DE350B; color: white; }
+  .tag-importante { background: #FF8B00; color: white; }
+  .tag-menor { background: #00875A; color: white; }
+  .gap-title { font-weight: bold; font-size: 15px; }
+  .gap-subtitle { font-size: 13px; color: #666; margin-top: 3px; }
+  .gap-body { padding: 15px 18px; background: white; }
+  .gap-body p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
+  .gap-body ul { margin: 8px 0; padding-left: 22px; font-size: 14px; line-height: 1.7; }
+  .section-label { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #666; margin-top: 14px; margin-bottom: 4px; }
+  .quote { background: #f8f8f8; border-left: 4px solid #C1C7D0; padding: 8px 14px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; color: #444; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .vs-box { padding: 10px 14px; border-radius: 5px; font-size: 13px; line-height: 1.6; }
+  .vs-hcp { background: #E6F0FF; border: 1px solid #4C9AFF; }
+  .vs-hi { background: #E3FCEF; border: 1px solid #00875A; }
+  .vs-label { font-weight: bold; font-size: 11px; text-transform: uppercase; margin-bottom: 5px; }
+  .hcp-label { color: #0052CC; }
+  .hi-label { color: #006644; }
+  .pregunta { background: #F4F5F7; border-radius: 4px; padding: 10px 14px; margin: 8px 0; font-size: 13px; font-style: italic; }
+  .pregunta::before { content: "❓ "; }
+  .propuesta { background: #DEEBFF; border-left: 4px solid #0052CC; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 10px 0; }
+  .propuesta-label { font-weight: bold; color: #0052CC; font-size: 11px; text-transform: uppercase; margin-bottom: 4px; }
+  table.comparativa { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+  table.comparativa th { background: #0052CC; color: white; padding: 8px 12px; text-align: left; }
+  table.comparativa td { padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  table.comparativa tr:nth-child(even) td { background: #f4f5f7; }
+  .resumen-final { background: #172B4D; color: white; border-radius: 8px; padding: 20px 24px; margin-top: 40px; }
+  .resumen-final h2 { color: white; border-color: #344563; }
+  .resumen-final li { margin-bottom: 6px; font-size: 14px; line-height: 1.6; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 12px; font-family: monospace; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Análisis de Gaps — HU PRDTEST-17 y TCs Asociados</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>HU analizada</td><td><strong>PRDTEST-17</strong> — F-004: Mover Campo Facility de Pickup a Creación de TRF (App)</td></tr>
+    <tr><td>TCs asociados</td><td>PRDTEST-18, PRDTEST-19, PRDTEST-20, PRDTEST-21</td></tr>
+    <tr><td>Origen del análisis</td><td>Ejecución de pruebas QA 2026-05-25 — gaps descubiertos durante la validación</td></tr>
+    <tr><td>Preparado por</td><td>José Díaz</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Propósito</td><td>Insumo para mejorar la redacción de la HU y sus TCs antes de futuras validaciones</td></tr>
+  </table>
+</div>
+
+<h2>Contexto — Lo que descubrimos en QA</h2>
+
+<p>Durante la ejecución de PRDTEST-17 y sus TCs (18, 19, 20, 21) se descubrió que la aplicación tiene <strong>dos comportamientos completamente distintos</strong> para el campo Facility en el TRF, según el tipo de cuenta del usuario. Esta distinción <strong>no está documentada en ninguna parte de la HU ni en sus TCs</strong>, lo que generó ejecuciones con la cuenta incorrecta, bugs reportados por error, y criterios de aceptación que no aplican igual para todos los usuarios.</p>
+
+<div class="vs">
+  <div class="vs-box vs-hcp">
+    <div class="vs-label hcp-label">Cuenta HCP (Healthcare Provider)</div>
+    Médico individual. En el TRF, la sección "Facility information" muestra <strong>dos radio buttons estáticos</strong>:<br><br>
+    ○ Private practice<br>
+    ○ Hospital<br><br>
+    El médico indica solo el <em>tipo genérico</em> de lugar. No hay dropdown ni workplaces específicos del perfil.
+  </div>
+  <div class="vs-box vs-hi">
+    <div class="vs-label hi-label">Cuenta HI (Hospital Institution)</div>
+    Institución hospitalaria. En el TRF, la sección "Facility information" muestra:<br><br>
+    <strong>Institution associated*</strong><br>
+    [Pre-cargado: "Private Practice de Venezuela"]<br><br>
+    Campo de solo lectura, pre-poblado desde el perfil de la cuenta HI. Obligatorio.
+  </div>
+</div>
+
+<p>Ninguno de estos comportamientos está descrito en la HU. La HU habla de un único flujo genérico para "un usuario".</p>
+
+---
+
+<h2>Gaps identificados</h2>
+
+<!-- GAP 1 -->
+<div class="gap">
+  <div class="gap-header critico">
+    <span class="gap-tag tag-critico">CRÍTICO</span>
+    <div>
+      <div class="gap-title">GAP-1 — La HU no especifica el tipo de cuenta para el cual aplica el requerimiento</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-17, PRDTEST-18, PRDTEST-19, PRDTEST-20</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Texto actual en la HU</div>
+    <div class="quote">DADO que un usuario inicia una solicitud de TRF via Samples > Request TRF...</div>
+
+    <div class="section-label">Problema</div>
+    <p>El término <strong>"un usuario"</strong> es ambiguo. El sistema RDSTP tiene al menos dos tipos de cuentas con comportamientos radicalmente distintos (HCP e HI). Cuando QA recibe esta HU sin más contexto, no sabe con qué cuenta ejecutar las pruebas.</p>
+    <p>En esta validación, la primera ejecución se hizo con cuenta HCP (<code>diego.rodriguez@tbtbglobal.com</code>). El comportamiento observado (radio buttons) fue interpretado como bug y se reportaron PRDTEST-103 y PRDTEST-104 — que luego resultaron ser comportamiento correcto para HCP. Ese error costó tiempo y generó tickets incorrectos.</p>
+
+    <div class="section-label">Pregunta clave sin responder en la HU</div>
+    <div class="pregunta">¿Este requerimiento aplica a cuentas HCP, HI, o ambas? ¿El comportamiento es el mismo para las dos?</div>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Agregar en la HU</div>
+      Especificar en el encabezado o en las BR el tipo de cuenta al que aplica cada comportamiento. Ejemplo:<br><br>
+      <em>"Este requerimiento aplica a cuentas de tipo <strong>HI (Hospital Institution)</strong>. Para cuentas HCP el comportamiento del campo Facility es diferente (ver sección HCP a continuación)."</em>
+    </div>
+  </div>
+</div>
+
+<!-- GAP 2 -->
+<div class="gap">
+  <div class="gap-header critico">
+    <span class="gap-tag tag-critico">CRÍTICO</span>
+    <div>
+      <div class="gap-title">GAP-2 — La HU no documenta que el campo Facility tiene implementaciones distintas por tipo de cuenta</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-17, PRDTEST-18, PRDTEST-19</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Texto actual en la HU (AC de PRDTEST-18)</div>
+    <div class="quote">ENTONCES debe mostrarse un selector "Facility" Y debe ser obligatorio antes de que el TRF pueda enviarse.</div>
+
+    <div class="section-label">Problema</div>
+    <p>El AC habla de un único "selector Facility" sin distinguir qué tipo de selector aplica según la cuenta. En la realidad hay dos implementaciones completamente distintas:</p>
+    <ul>
+      <li><strong>HCP</strong>: 2 radio buttons genéricos (Private practice / Hospital) — el campo pregunta el <em>tipo</em> de lugar</li>
+      <li><strong>HI</strong>: Campo de texto de solo lectura pre-cargado con la institución del perfil ("Institution associated*")</li>
+    </ul>
+    <p>Un QA que lee el AC y encuentra radio buttons en HCP podría concluir que el selector no es el correcto — exactamente lo que pasó en esta sesión.</p>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Agregar en la HU — sección de comportamiento por tipo de cuenta</div>
+      <strong>Para cuenta HI:</strong> El TRF muestra el campo "Institution associated*" (obligatorio), pre-cargado con la institución registrada en el perfil de la cuenta HI.<br><br>
+      <strong>Para cuenta HCP:</strong> El TRF muestra la sección "Facility information" con radio buttons: "Private practice" / "Hospital" (obligatorio — el médico debe seleccionar uno antes de enviar).
+    </div>
+  </div>
+</div>
+
+<!-- GAP 3 -->
+<div class="gap">
+  <div class="gap-header importante">
+    <span class="gap-tag tag-importante">IMPORTANTE</span>
+    <div>
+      <div class="gap-title">GAP-3 — PRDTEST-19: El AC dice "dropdown" pero ninguna implementación real es un dropdown tradicional</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-19</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Texto actual en el TC</div>
+    <div class="quote">ENTONCES se muestra un dropdown con las mismas opciones de Facility disponibles en Pickup > Request Pickup Y aplica la misma lógica de filtrado por país/organización.</div>
+
+    <div class="section-label">Problema</div>
+    <p>El AC especifica explícitamente <strong>"dropdown"</strong> como el componente UI esperado. Sin embargo:</p>
+    <ul>
+      <li><strong>Para HI</strong>: la implementación es un <em>campo de texto de solo lectura</em> pre-cargado — no hay lista desplegable de opciones.</li>
+      <li><strong>Para HCP</strong>: la implementación son <em>radio buttons</em> — tampoco hay dropdown.</li>
+    </ul>
+    <p>Además, el AC hace referencia a comparar con el Pickup anterior. El problema es que ese Pickup <strong>ya no tiene el campo Facility</strong> (fue removido como parte de este mismo F-004), así que la comparación no es posible en el estado actual del sistema.</p>
+    <p>El Pickup anterior (pre-F-004) sí tenía opciones específicas de workplaces para HCP (ej. "HospitalMaroa", "ajhhj", "TestttttSebas"). Esos workplaces específicos <strong>no aparecen en el TRF nuevo</strong> — solo el radio button genérico. ¿Es eso intencional?</p>
+
+    <div class="section-label">Pregunta clave sin responder</div>
+    <div class="pregunta">¿El HCP debería poder seleccionar su workplace específico en el TRF (como lo hacía en Pickup), o el radio button genérico es la implementación intencional para HCP?</div>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Reescribir el AC de PRDTEST-19 separando por cuenta</div>
+      <strong>Para HI:</strong> El campo "Institution associated" se pre-carga automáticamente con la institución del perfil HI. No es un dropdown seleccionable — refleja la única institución registrada.<br><br>
+      <strong>Para HCP:</strong> [PENDIENTE DEFINIR] — ¿Debe aparecer un dropdown con los workplaces del perfil del médico? ¿O los radio buttons genéricos son el diseño esperado?
+    </div>
+  </div>
+</div>
+
+<!-- GAP 4 -->
+<div class="gap">
+  <div class="gap-header importante">
+    <span class="gap-tag tag-importante">IMPORTANTE</span>
+    <div>
+      <div class="gap-title">GAP-4 — PRDTEST-20: La BR-006 y el AC son ambiguos sobre qué "recupera" el Pickup</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-20, BR-006 de PRDTEST-17</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Texto actual en la HU (BR-006)</div>
+    <div class="quote">Pickup recupera la Facility de la muestra asociada.</div>
+
+    <div class="section-label">Texto actual en el TC (AC de PRDTEST-20)</div>
+    <div class="quote">ENTONCES Facility NO debe aparecer Y el sistema debe recuperar la Facility previamente seleccionada de la muestra asociada.</div>
+
+    <div class="section-label">Problema</div>
+    <p>La BR-006 dice "Pickup recupera la Facility de la muestra asociada" pero esto tiene significados muy distintos según el tipo de cuenta:</p>
+    <ul>
+      <li><strong>Para HI</strong>: La institución está ligada a la cuenta, no a la muestra individual. El Pickup muestra el nombre de la cuenta HI ("HI account name: Hi Anderson") que es fijo. No hay recuperación dinámica por muestra — la facility siempre es la misma.</li>
+      <li><strong>Para HCP</strong>: El TRF almacena un radio button genérico (Private practice / Hospital). El Pickup mostraba "Hospital or Private Practice" como texto estático. ¿Eso es "recuperar la Facility"? ¿O debería mostrar el workspace específico del médico?</li>
+    </ul>
+    <p>La redacción sugiere un comportamiento dinámico (recuperar según la muestra seleccionada) que en la práctica no existe — al menos no para HI.</p>
+
+    <table class="comparativa">
+      <thead>
+        <tr><th>Cuenta</th><th>Lo que dice el AC</th><th>Lo que hace el sistema</th><th>¿Match?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HI</strong></td>
+          <td>Recuperar Facility de la muestra asociada</td>
+          <td>Muestra "HI account name" fijo (institución de la cuenta)</td>
+          <td>⚠️ Parcial — la facility es la cuenta, no la muestra</td>
+        </tr>
+        <tr>
+          <td><strong>HCP</strong></td>
+          <td>Recuperar Facility de la muestra asociada</td>
+          <td>Mostraba "Hospital or Private Practice" estático</td>
+          <td>❓ No claro — ¿debería mostrar el workspace específico?</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Clarificar la BR-006 distinguiendo por tipo de cuenta</div>
+      <strong>Para HI:</strong> El formulario de Pickup muestra el nombre de la cuenta HI como referencia de la institución. No se requiere recuperación dinámica por muestra — la institución es inherente a la cuenta.<br><br>
+      <strong>Para HCP:</strong> [PENDIENTE DEFINIR] — ¿El Pickup debe mostrar el workspace específico que el médico seleccionó al crear el TRF, o solo el tipo genérico (Private practice / Hospital)?
+    </div>
+  </div>
+</div>
+
+<!-- GAP 5 -->
+<div class="gap">
+  <div class="gap-header importante">
+    <span class="gap-tag tag-importante">IMPORTANTE</span>
+    <div>
+      <div class="gap-title">GAP-5 — Posible pérdida de funcionalidad para HCP: workplaces específicos no se trasladaron al TRF</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-17, PRDTEST-18, PRDTEST-19 — Zona gris: puede ser bug o decisión de diseño</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Contexto</div>
+    <p>Antes de F-004, el formulario de <strong>Pickup (para HCP)</strong> tenía un campo Facility que mostraba un <strong>dropdown con los workplaces específicos</strong> registrados en el perfil del médico. Ejemplos vistos en el historial de pickups de la cuenta HCP de Venezuela:</p>
+    <ul>
+      <li>HospitalMaroa</li>
+      <li>ajhhj</li>
+      <li>TestttttSebas</li>
+    </ul>
+    <p>Estos workplaces son entidades específicas del perfil del médico, no tipos genéricos.</p>
+
+    <div class="section-label">Estado actual post-F-004 para HCP</div>
+    <p>El TRF nuevo para HCP <strong>no tiene un dropdown de workplaces</strong>. Solo tiene radio buttons genéricos "Private practice" / "Hospital". El médico HCP ya no puede especificar cuál de sus workplaces registrados se usará para el pickup.</p>
+
+    <div class="section-label">Preguntas críticas sin responder</div>
+    <div class="pregunta">¿F-004 tenía como intención eliminar la selección de workspace específico para HCP y reemplazarla por la selección de tipo genérico?</div>
+    <div class="pregunta">¿O el dropdown de workplaces del Pickup debía haberse trasladado al TRF para HCP también, y su ausencia es un bug de implementación?</div>
+    <div class="pregunta">Si es un bug, ¿afecta el flujo de Pickup? ¿Cómo sabe el servicio de pickup a qué workspace exacto ir si solo tiene "Hospital" como información?</div>
+
+    <div class="section-label">Por qué importa</div>
+    <p>Si la respuesta es "es un bug", entonces <strong>PRDTEST-103 y PRDTEST-104</strong> (reportados como error) en realidad sí son bugs válidos, pero para un escenario HCP más específico que no estaba cubierto en la HU. Si la respuesta es "es intencional", la HU debería documentarlo explícitamente para que QA no lo cuestione en futuras validaciones.</p>
+  </div>
+</div>
+
+<!-- GAP 6 -->
+<div class="gap">
+  <div class="gap-header menor">
+    <span class="gap-tag tag-menor">MENOR</span>
+    <div>
+      <div class="gap-title">GAP-6 — Los TCs no especifican la cuenta de prueba ni el usuario requerido</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-18, PRDTEST-19, PRDTEST-20, PRDTEST-21</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Problema</div>
+    <p>Ninguno de los cuatro TCs especifica con qué tipo de cuenta o usuario de prueba debe ejecutarse. Esto obliga al QA a inferir o adivinar la cuenta correcta, lo que lleva a ejecuciones inconsistentes entre diferentes ciclos de prueba o diferentes personas de QA.</p>
+    <p>En este caso, QA ejecutó 18, 19 y 20 con cuenta HCP la primera vez — cuenta incorrecta para validar el comportamiento central de F-004 (que es el campo "Institution associated" de cuentas HI).</p>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Agregar en cada TC una sección "Prerrequisitos / Cuenta de prueba"</div>
+      Ejemplo para PRDTEST-18, 19, 20:<br>
+      <em>"Ejecutar con cuenta <strong>HI</strong> (Hospital Institution). Cuenta de prueba: anderson.garcia.hi@yopmail.com (HI Venezuela)."</em><br><br>
+      Ejemplo para PRDTEST-21:<br>
+      <em>"Puede ejecutarse con cualquier cuenta con historial de samples. Cuenta de prueba: diego.rodriguez@tbtbglobal.com."</em>
+    </div>
+  </div>
+</div>
+
+<!-- GAP 7 -->
+<div class="gap">
+  <div class="gap-header menor">
+    <span class="gap-tag tag-menor">MENOR</span>
+    <div>
+      <div class="gap-title">GAP-7 — La HU no documenta el comportamiento del campo Facility para el escenario negativo de PRDTEST-18</div>
+      <div class="gap-subtitle">Afecta: PRDTEST-18</div>
+    </div>
+  </div>
+  <div class="gap-body">
+    <div class="section-label">Texto actual</div>
+    <div class="quote">Escenario negativo: Usuario deja Facility en blanco y envía — error mostrado, formulario no enviado.</div>
+
+    <div class="section-label">Problema</div>
+    <p>Para la cuenta HI, el campo "Institution associated" es de solo lectura y siempre tiene valor (pre-cargado desde el perfil). Por tanto, <strong>el escenario negativo es imposible de ejecutar</strong> con cuenta HI — el campo nunca estará en blanco.</p>
+    <p>Para HCP, el radio button puede no estar seleccionado inicialmente, pero el formulario tiene validación que impide el envío. Este sí sería el escenario negativo válido para HCP.</p>
+
+    <div class="section-label">Propuesta de mejora</div>
+    <div class="propuesta">
+      <div class="propuesta-label">Clarificar el escenario negativo por tipo de cuenta</div>
+      <strong>Para HCP:</strong> El escenario negativo aplica — el usuario puede intentar enviar sin seleccionar ningún radio button. El sistema debe bloquear el envío y mostrar error de campo requerido.<br><br>
+      <strong>Para HI:</strong> El escenario negativo no aplica — el campo siempre está pre-cargado y es de solo lectura.
+    </div>
+  </div>
+</div>
+
+<h2>Resumen de preguntas abiertas para el equipo de desarrollo / negocio</h2>
+
+<p>Estas preguntas deben responderse antes de que QA pueda cerrar la validación de F-004 con total confianza:</p>
+
+<table class="comparativa">
+  <thead>
+    <tr><th>#</th><th>Pregunta</th><th>Impacto si no se responde</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P1</td>
+      <td>¿El HCP debería poder seleccionar su workplace específico en el TRF (como lo hacía en Pickup), o el radio button genérico es la implementación intencional?</td>
+      <td>PRDTEST-103 y 104 pueden ser bugs válidos o no según esta respuesta</td>
+    </tr>
+    <tr>
+      <td>P2</td>
+      <td>¿Qué debe mostrar el formulario de Pickup para HCP cuando se selecciona un TRF? ¿El tipo (Private practice/Hospital)? ¿El workspace específico? ¿Nada?</td>
+      <td>BR-006 es no ejecutable de forma confiable sin esta claridad</td>
+    </tr>
+    <tr>
+      <td>P3</td>
+      <td>¿La cuenta HI puede tener más de una institución registrada? ¿Si tiene varias, el campo "Institution associated" debería ser un dropdown seleccionable?</td>
+      <td>El TC actual asume que siempre hay una sola institución (pre-cargada)</td>
+    </tr>
+    <tr>
+      <td>P4</td>
+      <td>¿F-004 aplica solo a HI, solo a HCP, o a ambas? ¿El mismo TC debe ejecutarse con los dos tipos de cuenta?</td>
+      <td>Sin esto, es imposible saber si los TCs tienen cobertura completa</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="resumen-final">
+  <h2>Resumen ejecutivo</h2>
+  <p>La HU PRDTEST-17 y sus TCs asociados tienen los siguientes problemas estructurales que deben corregirse:</p>
+  <ul>
+    <li><strong>No distinguen tipos de cuenta</strong> (HCP vs HI) — el campo Facility funciona de forma completamente diferente según el tipo</li>
+    <li><strong>Los ACs son genéricos</strong> donde debería haber ACs separados por tipo de cuenta o con comportamiento explícito para cada uno</li>
+    <li><strong>La BR-006 es ambigua</strong> — "Pickup recupera la Facility de la muestra" no describe el comportamiento real para ninguno de los dos tipos de cuenta</li>
+    <li><strong>Posible gap funcional para HCP</strong> — los workplaces específicos del médico no se trasladaron al TRF (solo radio buttons genéricos). No está claro si es bug o decisión de diseño</li>
+    <li><strong>Ningún TC especifica la cuenta de prueba</strong> — esto obliga a QA a inferir y arriesga ejecuciones inconsistentes</li>
+    <li><strong>El escenario negativo de PRDTEST-18</strong> es físicamente imposible de ejecutar con cuenta HI</li>
+  </ul>
+  <p style="margin-top:14px;font-size:13px;color:#A5B4FC;">Elaborado como insumo para revisión y mejora de HUs — RDSTP PRD QA · 2026-05-25</p>
+</div>
+
+</body>
+</html>

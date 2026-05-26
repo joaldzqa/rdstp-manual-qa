@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte QA — PRDTEST-10</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #0052CC; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #0052CC; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .gherkin { background: #f8f8f8; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; font-family: monospace; font-size: 13px; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  .callout { background: #FFF7D6; border-left: 4px solid #FF8B00; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Prueba QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Test Case</td><td><strong>PRDTEST-10</strong></td></tr>
+    <tr><td>Requerimiento</td><td>PRDTEST-7 — F-002: PDF del TRF — Campos Adicionales del Perfil del Médico</td></tr>
+    <tr><td>Título</td><td>TRF_PhoneNumber_FromProfile — Phone Number en PDF desde perfil</td></tr>
+    <tr><td>Ambiente</td><td>App RDSTP PRD QA — https://rdglobaldx.com/rdstp_app_prd_qa/#/</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Ejecutado por</td><td>Claude (asistente QA) + José Díaz</td></tr>
+    <tr><td>Usuario de prueba</td><td>diego.rodriguez@tbtbglobal.com</td></tr>
+  </table>
+</div>
+
+<h2>Escenario positivo</h2>
+<div class="gherkin">
+  DADO que existe un número de teléfono en Perfil > Información Personal,<br>
+  CUANDO se genera el TRF,<br>
+  ENTONCES debe aparecer bajo la etiqueta "Phone Number".<br><br>
+  <em>Escenario negativo:</em> Sin teléfono registrado — campo omitido completamente.
+</div>
+
+<h2>Pasos ejecutados</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Verificar número de teléfono en el perfil del médico</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Navegar a <code>#/profile</code> y revisar el campo de teléfono en la sección de información personal</p>
+    <div class="label">Resultado esperado</div>
+    <p>El perfil debe tener un número de teléfono registrado</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ Teléfono registrado en perfil: código de país <strong>+93</strong> / número <strong>11114711</strong></p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_profile_diego.png" alt="Perfil de diego.rodriguez — teléfono +93 / 11114711">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Verificar que el teléfono se pre-carga en el formulario de creación de TRF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Abrir el formulario New Test Requisition Form y revisar la sección "HCP information"</p>
+    <div class="label">Resultado esperado</div>
+    <p>El campo "Phone number" en la sección HCP debe aparecer pre-cargado con el teléfono del perfil</p>
+    <div class="label">Resultado actual</div>
+    <p class="ok">✅ El campo Phone number en el formulario muestra: <strong>11114711</strong> (pre-cargado desde el perfil)</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_creation_form.png" alt="Formulario TRF — teléfono pre-cargado en sección HCP information">
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">3</div> Verificar que el teléfono aparece bajo la etiqueta "Phone Number" en el PDF del TRF</div>
+  <div class="paso-body">
+    <div class="label">Acción</div>
+    <p>Abrir el PDF de un TRF generado y buscar la etiqueta "Phone Number" en el cuerpo del documento</p>
+    <div class="label">Resultado esperado</div>
+    <p>El número de teléfono del perfil debe aparecer bajo la etiqueta <strong>"Phone Number"</strong> en el cuerpo del formulario TRF</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ El teléfono <strong>NO aparece bajo ninguna etiqueta "Phone Number"</strong> en el cuerpo del PDF.</p>
+    <p class="warn">⚠ El teléfono sí aparece, pero en la sección <strong>"Send additional copy of report to"</strong> del encabezado, con el valor <strong>"+58 11114711"</strong> (nótese que el código de país en el PDF es +58 Venezuela, distinto al +93 que figura en el perfil).</p>
+    <div class="label">Evidencia</div>
+    <img src="../screenshots/PRDTEST7_trf_submitted_pdf.png" alt="PDF TRF — teléfono en sección incorrecta Send additional copy, no bajo Phone Number">
+  </div>
+</div>
+
+<div class="callout">
+  <strong>⚠ Hallazgo adicional:</strong> El código de país del teléfono en el PDF (<strong>+58</strong> Venezuela) no coincide con el registrado en el perfil (<strong>+93</strong> Afganistán). Posible inconsistencia en cómo se almacena o se muestra el código de país.
+</div>
+
+<div class="resultado fail">
+  ❌ PRDTEST-10 — FAIL | Teléfono aparece en sección "Send additional copy", no bajo la etiqueta "Phone Number" · Discrepancia en código de país (+93 perfil vs +58 PDF)
+</div>
+
+</body>
+</html>

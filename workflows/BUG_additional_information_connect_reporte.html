@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Bug — Additional Information HI Connect</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 30px; color: #333; }
+  h1 { color: #DE350B; border-bottom: 3px solid #DE350B; padding-bottom: 10px; }
+  h2 { color: #0052CC; margin-top: 30px; }
+  .meta { background: #f4f5f7; border-radius: 6px; padding: 15px; margin-bottom: 20px; }
+  .meta table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; }
+  .meta td:first-child { font-weight: bold; width: 180px; color: #555; }
+  .paso { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .paso-header { background: #DE350B; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+  .paso-num { background: white; color: #DE350B; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .paso-body { padding: 15px; }
+  .paso-body p { margin: 5px 0; }
+  .label { color: #666; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-top: 8px; }
+  .ok   { color: #00875A; font-weight: bold; }
+  .fail { color: #DE350B; font-weight: bold; }
+  .warn { color: #FF8B00; font-weight: bold; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+  .resultado { border-radius: 8px; padding: 15px 20px; margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center; }
+  .resultado.pass { background: #E3FCEF; color: #006644; border: 2px solid #00875A; }
+  .resultado.fail { background: #FFEBE6; color: #BF2600; border: 2px solid #DE350B; }
+  .callout-bug { background: #FFEBE6; border-left: 4px solid #DE350B; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  .callout-info { background: #E6F0FF; border-left: 4px solid #0052CC; padding: 10px 15px; border-radius: 0 4px 4px 0; margin: 8px 0; }
+  code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  @media print { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<h1>Reporte de Bug QA</h1>
+
+<div class="meta">
+  <table>
+    <tr><td>Tipo</td><td><strong style="color:#DE350B">BUG</strong></td></tr>
+    <tr><td>Título</td><td><strong>Connect — Campo "Additional information" en perfil HI no guarda el valor ingresado</strong></td></tr>
+    <tr><td>Módulo</td><td>Connect RDSTP PRD QA — Perfil HI (sección HI Details)</td></tr>
+    <tr><td>Ambiente</td><td>Connect RDSTP PRD QA — https://rdglobaldx.com/rdstp_connect_prd_qa</td></tr>
+    <tr><td>Fecha</td><td>2026-05-25</td></tr>
+    <tr><td>Reportado por</td><td>José Díaz</td></tr>
+    <tr><td>Severidad</td><td>Media — impide registrar información de ubicación en perfil HI</td></tr>
+  </table>
+</div>
+
+<div class="callout-bug">
+  <strong>Descripción:</strong> El campo <strong>"Additional information*"</strong> del perfil HI en Connect (sección HI Details) siempre queda vacío. Al editar el perfil e ingresar información en dicho campo, el valor no se guarda — el campo permanece vacío al recargar o revisar el perfil nuevamente.
+</div>
+
+<h2>Campo afectado</h2>
+<p>Ubicación: <strong>Perfil HI</strong> → pestaña <strong>"HI Details"</strong> → campo <strong>"Additional information*"</strong></p>
+<p>Placeholder: <em>"Insert office details, such as room number, floor, and any relevant information"</em></p>
+
+<h2>Pasos para reproducir</h2>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">1</div> Acceder al perfil HI en Connect</div>
+  <div class="paso-body">
+    <div class="label">Pasos</div>
+    <p>1. Ingresar a Connect PRD QA con rol Control Tower</p>
+    <p>2. Navegar a la sección de Instituciones o Usuarios → buscar una cuenta HI (ej. anderson.garcia.hi@yopmail.com)</p>
+    <p>3. Abrir el perfil HI y ir a la pestaña <strong>"HI Details"</strong></p>
+    <p>4. Observar el campo <strong>"Additional information*"</strong> — aparece vacío con solo el placeholder</p>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="paso-header"><div class="paso-num">2</div> Intentar editar y guardar el campo Additional information</div>
+  <div class="paso-body">
+    <div class="label">Pasos</div>
+    <p>1. Hacer clic en editar el perfil HI</p>
+    <p>2. Ingresar texto en el campo <strong>"Additional information*"</strong> (ej. "Piso 3, Sala 302")</p>
+    <p>3. Guardar el formulario</p>
+    <div class="label">Resultado esperado</div>
+    <p>El campo debe guardar el texto ingresado y mostrarlo al reabrir el perfil</p>
+    <div class="label">Resultado actual</div>
+    <p class="fail">❌ El campo <strong>"Additional information*"</strong> permanece vacío después de guardar. El valor ingresado no persiste. Al reabrir el perfil HI, el campo sigue mostrando solo el placeholder sin ningún valor.</p>
+    <div class="label">Evidencia</div>
+    <div class="callout-info">
+      <strong>Video de reproducción del bug:</strong><br>
+      <a href="https://jam.dev/c/6848c9a5-3346-445a-bb15-59f243bcfcfc" target="_blank">https://jam.dev/c/6848c9a5-3346-445a-bb15-59f243bcfcfc</a>
+    </div>
+  </div>
+</div>
+
+<h2>Impacto</h2>
+<ul>
+  <li>Los usuarios no pueden registrar información adicional de ubicación (número de sala, piso, referencias) en el perfil HI</li>
+  <li>El campo está marcado como obligatorio (*) en la interfaz pero no valida ni guarda el valor</li>
+  <li>Afecta todos los perfiles HI en Connect PRD QA</li>
+</ul>
+
+<div class="resultado fail">
+  ❌ BUG CONFIRMADO — Campo "Additional information*" no guarda en perfil HI de Connect
+</div>
+
+</body>
+</html>
